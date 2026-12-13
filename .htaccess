@@ -1,0 +1,5 @@
+# Bloqueia o acesso público a arquivos internos do repositório
+RedirectMatch 404 /\.git
+<FilesMatch "^(README\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>
