@@ -87,13 +87,14 @@
 
   // 2. CONTEÚDO (carrossel)
   var ct = C.content;
-  function carouselItem(i) { return '<div class="carousel__item">' + img(i.src, i.alt) + "</div>"; }
+  function cimg(src, alt) { return '<img src="' + src + '" alt="' + (alt || "") + '" decoding="async" draggable="false">'; }
+  function carouselItem(i) { return '<div class="carousel__item">' + cimg(i.src, i.alt) + "</div>"; }
   $("#conteudo").innerHTML =
     '<div class="container">' + head(ct.title, ct.subtitle) + "</div>" +
     '<div class="carousel reveal" aria-roledescription="carrossel" aria-label="' + ct.title + '">' +
       '<div class="carousel__track" id="track" tabindex="0">' +
         ct.images.map(carouselItem).join("") +
-        ct.images.map(function (i) { return '<div class="carousel__item" aria-hidden="true">' + img(i.src, "") + "</div>"; }).join("") +
+        ct.images.map(function (i) { return '<div class="carousel__item" aria-hidden="true">' + cimg(i.src, "") + "</div>"; }).join("") +
       "</div>" +
       '<div class="carousel__ctrl">' +
         '<button class="carousel__btn" id="prev" aria-label="Anterior">' + icon("left") + "</button>" +
@@ -264,7 +265,10 @@
   (function carousel() {
     var track = $("#track"); if (!track) return;
     var speed = Number(C.content.autoplaySpeed) || 0;
-    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Por padrão o movimento automático roda mesmo com "reduzir animações" ligado no celular
+    // (muitos aparelhos ativam isso sem querer, no modo economia de bateria). Para respeitar, use respectReducedMotion: true.
+    var reduce = !!C.content.respectReducedMotion && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var pxPerSec = speed * 60, lastT = 0;
     var pos = 0, paused = false, resumeTimer, dragging = false, startX = 0, startLeft = 0, moved = false;
 
     function half() { return track.scrollWidth / 2; }
@@ -272,9 +276,11 @@
     function pause() { paused = true; clearTimeout(resumeTimer); }
     function resumeLater(ms) { clearTimeout(resumeTimer); resumeTimer = setTimeout(function () { pos = track.scrollLeft; paused = false; }, ms || 2500); }
 
-    function tick() {
-      if (!paused && !dragging && speed > 0 && !reduce) {
-        pos += speed; wrap(); track.scrollLeft = pos;
+    // Velocidade por tempo (px/s), igual em telas de 60 e 120 Hz e sem engasgar se um quadro atrasar
+    function tick(t) {
+      var dt = lastT ? Math.min(t - lastT, 64) : 16; lastT = t;
+      if (!paused && !dragging && speed > 0 && !reduce && !document.hidden) {
+        pos += pxPerSec * dt / 1000; wrap(); track.scrollLeft = pos;
       }
       requestAnimationFrame(tick);
     }
@@ -333,7 +339,11 @@
     }
 
     // Começa depois de renderizar
-    window.addEventListener("load", function () { pos = track.scrollLeft; requestAnimationFrame(tick); });
+    window.addEventListener("load", function () {
+      pos = track.scrollLeft; requestAnimationFrame(tick);
+      // Pré-decodifica as imagens para não travar quando entram na tela
+      track.querySelectorAll("img").forEach(function (im) { if (im.decode) im.decode().catch(function () {}); });
+    });
     if (document.readyState === "complete") { requestAnimationFrame(tick); }
   })();
 

@@ -98,7 +98,8 @@ window.LP_CONFIG = {
       { src: "img/conteudo-16.jpg", alt: "Miolo Importante e Para lembrar" },
       { src: "img/conteudo-17.jpg", alt: "Miolo liso, capivara" }
     ],
-    autoplaySpeed: 0.6   // velocidade do movimento automático (0 desliga). 0.4 = lento, 1 = rápido
+    autoplaySpeed: 0.6,  // velocidade do movimento automático (0 desliga). 0.4 = lento, 1 = rápido
+    respectReducedMotion: false  // true = não anda sozinho quando o aparelho está com "reduzir animações"
   },
 
   /* ---------- SEÇÃO 3 — BÔNUS ---------- */
