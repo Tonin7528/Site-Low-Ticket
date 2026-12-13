@@ -134,7 +134,7 @@ window.LP_CONFIG = {
       currency: "R$",
       oldPrice: "67,90",                         // opcional: preço "de" riscado (ex.: "97,00")
       priceNote: "pagamento único",
-      checkoutUrl: "#",                     // << COLE AQUI o link do checkout do Plano Básico
+      checkoutUrl: "https://pay.cakto.com.br/s24vmdn",                     // link do checkout do Plano Básico
       buttonText: "QUERO O PLANO BÁSICO",
       features: [
         "Produto principal completo",
@@ -153,7 +153,7 @@ window.LP_CONFIG = {
       currency: "R$",
       oldPrice: "97,00",                         // opcional
       priceNote: "pagamento único",
-      checkoutUrl: "#",                     // << COLE AQUI o link do checkout do Plano Completo
+      checkoutUrl: "https://pay.cakto.com.br/379jd96_1461715",                     // link do checkout do Plano Completo
       buttonText: "QUERO O PLANO COMPLETO",
       materialsCount: "4 materiais",         // destaque da quantidade recebida
       bonusesValue: "",                     // valor percebido dos bônus (ex.: "R$ 135,00"). "" oculta.
