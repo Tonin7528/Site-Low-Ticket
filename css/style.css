@@ -324,3 +324,56 @@ a { color: inherit; }
 }
 
 .plan--complete { scroll-margin-top: 28px; }
+
+/* ---------- Popup de pagamento com Pix ---------- */
+html.pix-open, html.pix-open body { overflow: hidden; }
+.pix { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; }
+.pix[hidden] { display: none !important; }
+.pix__backdrop { position: absolute; inset: 0; background: rgba(16, 24, 40, .55); animation: pixFade .2s ease; }
+.pix__box {
+  position: relative; width: 100%; max-width: 460px; max-height: 94vh; max-height: 94dvh; overflow-y: auto;
+  background: #fff; border-radius: 24px 24px 0 0; padding: 28px 20px 24px;
+  box-shadow: 0 -10px 40px rgba(16, 24, 40, .25); animation: pixUp .28s ease; outline: 0;
+  -webkit-overflow-scrolling: touch;
+}
+.pix__x {
+  position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: var(--bg-soft); color: var(--text); font-size: 26px; line-height: 1; display: grid; place-items: center;
+}
+.pix__x:focus-visible, .pix__link:focus-visible, .pix__alt:focus-visible, .pix input:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.pix__title { font-size: 22px; line-height: 1.25; font-weight: 800; text-align: center; margin: 4px 40px 16px; text-wrap: balance; }
+.pix__plan {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; font-weight: 600;
+}
+.pix__plan strong { color: var(--cta); font-size: 20px; font-weight: 800; white-space: nowrap; }
+.pix__form { display: grid; gap: 8px; }
+.pix__form label { font-size: 14px; font-weight: 700; margin-top: 6px; }
+.pix input[type="text"], .pix input[type="email"] {
+  width: 100%; min-height: 52px; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--text);
+  border: 1.5px solid var(--line); border-radius: 12px; background: #fff;
+}
+.pix input:focus { border-color: var(--primary); }
+.pix__err { min-height: 20px; margin: 2px 0 4px; font-size: 14px; color: #B42318; font-weight: 600; }
+.pix__perks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.pix__perks li::before { content: "✓"; color: var(--cta); font-weight: 800; margin-right: 8px; }
+.pix__alt { display: block; margin-top: 16px; text-align: center; font-size: 14px; color: var(--primary-dark); font-weight: 600; }
+.pix__qrwrap { display: grid; place-items: center; min-height: 100px; margin-bottom: 8px; }
+.pix__qr { width: 220px; height: 220px; border: 1px solid var(--line); border-radius: 16px; padding: 8px; background: #fff; }
+.pix__hint { text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+.pix__copy { display: grid; gap: 10px; }
+.pix__copy input { font-size: 13px !important; min-height: 46px !important; text-overflow: ellipsis; background: var(--bg-soft) !important; }
+.pix__wait { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; font-weight: 700; color: var(--primary-dark); }
+.pix__spin { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--primary); animation: pixSpin .9s linear infinite; }
+.pix__small { text-align: center; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.pix__link { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--primary-dark); font-size: 14px; font-weight: 600; text-decoration: underline; padding: 8px; }
+.pix__ok { width: 64px; height: 64px; margin: 4px auto 10px; border-radius: 50%; background: var(--cta); color: #fff; font-size: 34px; display: grid; place-items: center; font-weight: 800; }
+.pix__files { display: grid; gap: 10px; margin: 14px 0 6px; }
+@keyframes pixUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pixFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pixSpin { to { transform: rotate(360deg); } }
+@media (min-width: 640px) {
+  .pix { align-items: center; }
+  .pix__box { border-radius: 24px; padding: 32px 28px 28px; box-shadow: var(--shadow-lg); }
+}
+@media (prefers-reduced-motion: reduce) { .pix__box, .pix__backdrop { animation: none; } }

@@ -45,8 +45,18 @@ window.LP_CONFIG = {
   /* ---------- Rastreamento (Meta Pixel e UTMify) ----------
      Os scripts em si ficam no <head> do index.html (blocos comentados).
      Aqui você só controla o evento disparado ao clicar em comprar. */
+  /* ---------- Pagamento com Pix dentro da página (Woovi) ----------
+     O backend fica na pasta /api (PHP). A chave da Woovi e os links dos arquivos ficam
+     no servidor, FORA do site (veja o README, seção "Pagamento com Pix"). */
+  pix: {
+    enabled: true,        // false = os botões voltam a abrir o checkout externo (checkoutUrl)
+    endpoint: "api/",     // pasta do backend
+    cardFallback: true    // mostra "Prefere pagar com cartão?" no popup, levando ao checkoutUrl do plano
+  },
+
   tracking: {
     fireInitiateCheckout: true,   // dispara fbq('track','InitiateCheckout') se o Pixel estiver instalado
+    firePurchase: true,           // dispara fbq('track','Purchase') quando o Pix é confirmado (se o Pixel estiver instalado)
     forwardQueryString: true      // repassa UTMs/parâmetros da URL para o link do checkout
   },
 

@@ -25,3 +25,42 @@ No `index.html`, dentro do `<head>`, há dois blocos comentados. Cole o ID do Pi
 - Troque o texto "Exemplo ilustrativo" dos depoimentos por avaliações reais.
 - Confirme que a garantia de 30 dias e o canal de suporte citado no FAQ batem com o que você realmente oferece.
 - Atualize `seo.siteUrl`, o link canônico no `index.html` e as páginas de Termos/Privacidade no rodapé.
+
+---
+
+## Pagamento com Pix dentro da página (Woovi)
+
+Ao clicar em "Escolher meu plano", abre um popup com QR Code e Pix copia e cola. O cliente paga sem sair do site,
+a página confirma o pagamento e libera os links do Google Drive (também enviados por e-mail).
+
+**Como funciona:** o navegador chama os arquivos PHP da pasta `api/`, que falam com a Woovi. A chave da Woovi (AppID),
+os preços e os links do Drive ficam num arquivo **fora** do `public_html`, nunca no site nem no GitHub.
+O pagamento só é aceito depois que o servidor pergunta diretamente à Woovi, e o e-mail/entrega acontece uma única vez.
+
+### Instalação (uma vez só)
+
+1. **Woovi:** no painel, em *API/Plugins*, crie uma API e copie o **AppID**.
+2. **E-mail:** no hPanel, em *E-mails*, crie uma caixa (ex.: `contato@seudominio.com`). Ela envia os arquivos ao cliente.
+3. **Servidor (SSH):**
+   ```
+   cd ~/domains/SEU-DOMINIO
+   mkdir -p private
+   cp public_html/api/woovi.config.example.php private/woovi.php
+   chmod 600 private/woovi.php
+   nano private/woovi.php
+   ```
+   Preencha: `app_id`, `webhook_token` (gere um com `openssl rand -hex 24`), os links do Drive de cada plano e os dados do e-mail.
+   Os preços ficam em **centavos** (R$ 19,90 = `1990`). Se mudar o valor, mude também em `js/config.js`.
+4. **Verifique a instalação:** abra `https://SEU-DOMINIO/api/health.php?k=SEU_TOKEN`. Todos os itens devem estar `ok`.
+5. **Webhook na Woovi:** em *API/Plugins > Webhooks*, cadastre a URL `https://SEU-DOMINIO/api/webhook.php?k=SEU_TOKEN`
+   para o evento de cobrança paga (`OPENPIX:CHARGE_COMPLETED`).
+6. **Teste:** deixe um plano com `1` ou `100` centavos no `woovi.php`, faça uma compra de verdade com o seu Pix,
+   confira o popup, o e-mail e o link do Drive. Depois volte ao preço normal.
+
+### Ajustes
+
+- Desligar o popup e voltar ao checkout externo: `pix.enabled: false` em `js/config.js`.
+- Esconder a opção "Prefere pagar com cartão?": `pix.cardFallback: false`.
+- Pedidos ficam em `~/domains/SEU-DOMINIO/private/orders/` (um arquivo por pedido, com nome, e-mail, plano e UTMs).
+  Erros ficam em `private/orders/errors.log`.
+- Mudou o `woovi.php`? Vale na hora, sem precisar reiniciar nada.
