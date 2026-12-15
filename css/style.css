@@ -377,3 +377,14 @@ html.pix-open, html.pix-open body { overflow: hidden; }
   .pix__box { border-radius: 24px; padding: 32px 28px 28px; box-shadow: var(--shadow-lg); }
 }
 @media (prefers-reduced-motion: reduce) { .pix__box, .pix__backdrop { animation: none; } }
+
+/* Popup Pix: carregando e e-mail opcional depois do pagamento */
+.pix__loading { display: grid; justify-items: center; gap: 14px; padding: 36px 0 30px; color: var(--muted); font-weight: 600; }
+.pix__spin--lg { width: 44px; height: 44px; border-width: 5px; }
+.pix__mail { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.pix__mail label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; text-align: center; }
+.pix__mailrow { display: flex; gap: 8px; }
+.pix__mailrow input { flex: 1 1 auto; min-width: 0; }
+.pix__btn2 { flex: none; min-height: 52px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 800; font-size: 15px; }
+.pix__btn2:disabled { opacity: .6; }
+.pix__btn2:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }

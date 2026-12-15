@@ -14,10 +14,11 @@ $planKey = (string)($in['plan'] ?? '');
 if (!isset($c['plans'][$planKey])) fail(400, 'plan', 'Plano inválido.');
 $plan = $c['plans'][$planKey];
 
+// Nome e e-mail são opcionais: o popup abre direto no Pix. O e-mail pode ser informado depois do pagamento.
 $name = trim(preg_replace('/\s+/', ' ', (string)($in['name'] ?? '')));
 $email = trim((string)($in['email'] ?? ''));
-if (mb_strlen($name) < 2 || mb_strlen($name) > 80) fail(400, 'name', 'Informe seu nome.');
-if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 120) fail(400, 'email', 'Informe um e-mail válido.');
+if ($name !== '' && (mb_strlen($name) < 2 || mb_strlen($name) > 80)) fail(400, 'name', 'Nome inválido.');
+if ($email !== '' && (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 120)) fail(400, 'email', 'Informe um e-mail válido.');
 
 throttle();
 
@@ -26,8 +27,9 @@ $payload = [
     'correlationID' => $id,
     'value'         => (int)$plan['value'],   // em centavos, definido aqui no servidor
     'comment'       => mb_substr($plan['name'], 0, 120),
-    'customer'      => ['name' => $name, 'email' => $email],
 ];
+$customer = array_filter(['name' => $name, 'email' => $email], function ($v) { return $v !== ''; });
+if ($customer) $payload['customer'] = $customer;
 if (!empty($c['expires_in'])) $payload['expiresIn'] = (int)$c['expires_in'];
 
 list($st, $res) = woovi('POST', '/charge', $payload);
@@ -48,8 +50,8 @@ if (isset($in['utm']) && is_array($in['utm'])) {
 order_save($id, [
     'id'         => $id,
     'plan'       => $planKey,
-    'name'       => $name,
-    'email'      => $email,
+    'name'       => $name !== '' ? $name : null,
+    'email'      => $email !== '' ? $email : null,
     'value'      => (int)$plan['value'],
     'status'     => 'pending',
     'created_at' => date('c'),

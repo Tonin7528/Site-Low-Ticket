@@ -176,15 +176,17 @@ function verify_and_deliver($id, $force = false) {
 function deliver_email($o) {
     $c = cfg();
     $m = $c['mail'] ?? [];
-    if (empty($m['enabled'])) return false;
+    if (empty($m['enabled']) || empty($o['email'])) return false;
     $files = plan_files($o['plan']);
     if (!$files) return false;
     $planName = $c['plans'][$o['plan']]['name'] ?? 'Seu pedido';
-    $first = htmlspecialchars(trim(explode(' ', $o['name'])[0]), ENT_QUOTES, 'UTF-8');
+    $nm = trim((string)($o['name'] ?? ''));
+    $first = htmlspecialchars($nm !== '' ? explode(' ', $nm)[0] : '', ENT_QUOTES, 'UTF-8');
+    $hello = $nm !== '' ? 'Olá, ' . $nm . '!' : 'Olá!';
     $site = $m['from_name'] ?? 'Bloquinhos Dobráveis Cristãos';
 
     $btns = '';
-    $txt = "Olá, {$o['name']}!\n\nSeu pagamento foi confirmado. Aqui estão os seus arquivos ($planName):\n\n";
+    $txt = "$hello\n\nSeu pagamento foi confirmado. Aqui estão os seus arquivos ($planName):\n\n";
     foreach ($files as $f) {
         $t = htmlspecialchars($f['title'], ENT_QUOTES, 'UTF-8');
         $u = htmlspecialchars($f['url'], ENT_QUOTES, 'UTF-8');
@@ -194,13 +196,13 @@ function deliver_email($o) {
     $txt .= "\nGuarde este e-mail. Se tiver qualquer dúvida, é só responder esta mensagem.\n\n$site";
     $html = '<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;color:#101828;line-height:1.55">'
         . '<h2 style="color:#3F27A8;margin:0 0 8px">Pagamento confirmado! 🎉</h2>'
-        . '<p>Olá, ' . $first . '! Obrigado pela sua compra do <strong>' . htmlspecialchars($planName, ENT_QUOTES, 'UTF-8') . '</strong>.</p>'
+        . '<p>' . ($first !== '' ? 'Olá, ' . $first . '!' : 'Olá!') . ' Obrigado pela sua compra do <strong>' . htmlspecialchars($planName, ENT_QUOTES, 'UTF-8') . '</strong>.</p>'
         . '<p>Seus arquivos estão prontos para baixar:</p>' . $btns
         . '<p style="color:#667085;font-size:14px">Guarde este e-mail. Se tiver qualquer dúvida, é só responder esta mensagem.</p>'
         . '<p style="color:#667085;font-size:14px;margin-top:24px">' . htmlspecialchars($site, ENT_QUOTES, 'UTF-8') . '</p></div>';
 
     try {
-        return smtp_send($m, $o['email'], $o['name'], 'Seus arquivos chegaram! ' . $planName, $html, $txt);
+        return smtp_send($m, $o['email'], $nm !== '' ? $nm : $o['email'], 'Seus arquivos chegaram! ' . $planName, $html, $txt);
     } catch (Throwable $e) {
         log_err('email pedido ' . $o['id'] . ': ' . $e->getMessage());
         return false;

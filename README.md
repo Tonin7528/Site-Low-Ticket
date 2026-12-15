@@ -30,12 +30,14 @@ No `index.html`, dentro do `<head>`, há dois blocos comentados. Cole o ID do Pi
 
 ## Pagamento com Pix dentro da página (Woovi)
 
-Ao clicar em "Escolher meu plano", abre um popup com QR Code e Pix copia e cola. O cliente paga sem sair do site,
-a página confirma o pagamento e libera os links do Google Drive (também enviados por e-mail).
+Ao clicar em "Escolher meu plano", o popup abre **direto no QR Code e no Pix copia e cola**, sem pedir nenhum dado.
+Quando o pagamento cai, a tela confirma sozinha e libera os links do Google Drive. Depois de pago, a pessoa pode
+informar um e-mail (opcional) para receber os links também por e-mail.
+Se ela fechar o popup e abrir de novo, o mesmo Pix é retomado (não cria cobrança duplicada); se já tiver pago, os arquivos aparecem.
 
 **Como funciona:** o navegador chama os arquivos PHP da pasta `api/`, que falam com a Woovi. A chave da Woovi (AppID),
 os preços e os links do Drive ficam num arquivo **fora** do `public_html`, nunca no site nem no GitHub.
-O pagamento só é aceito depois que o servidor pergunta diretamente à Woovi, e o e-mail/entrega acontece uma única vez.
+O pagamento só é aceito depois que o servidor pergunta diretamente à Woovi, e a entrega por e-mail acontece uma única vez.
 
 ### Instalação (uma vez só)
 
@@ -61,6 +63,6 @@ O pagamento só é aceito depois que o servidor pergunta diretamente à Woovi, e
 
 - Desligar o popup e voltar ao checkout externo: `pix.enabled: false` em `js/config.js`.
 - Esconder a opção "Prefere pagar com cartão?": `pix.cardFallback: false`.
-- Pedidos ficam em `~/domains/SEU-DOMINIO/private/orders/` (um arquivo por pedido, com nome, e-mail, plano e UTMs).
+- Pedidos ficam em `~/domains/SEU-DOMINIO/private/orders/` (um arquivo por pedido, com plano, valor, UTMs e o e-mail, se a pessoa informar).
   Erros ficam em `private/orders/errors.log`.
 - Mudou o `woovi.php`? Vale na hora, sem precisar reiniciar nada.
