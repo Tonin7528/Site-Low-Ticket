@@ -43,17 +43,4 @@ return [
             ],
         ],
     ],
-
-    // E-mail de entrega (crie uma caixa de e-mail no hPanel > E-mails, ex.: contato@seudominio.com)
-    'mail' => [
-        'enabled'     => true,
-        'from_email'  => 'contato@SEU-DOMINIO',
-        'from_name'   => 'Bloquinhos Dobráveis Cristãos',
-        'reply_to'    => 'contato@SEU-DOMINIO',
-        'smtp_host'   => 'smtp.hostinger.com',
-        'smtp_port'   => 465,
-        'smtp_secure' => 'ssl',            // 'ssl' (porta 465), 'tls' (587) ou 'none'
-        'smtp_user'   => 'contato@SEU-DOMINIO',
-        'smtp_pass'   => 'SENHA_DA_CAIXA_DE_EMAIL',
-    ],
 ];

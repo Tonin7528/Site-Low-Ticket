@@ -31,13 +31,5 @@ if (function_exists('curl_init')) {
     $r['woovi'] = ['ok' => in_array($st, [200, 404], true), 'info' => $st === 401 || $st === 403 ? 'AppID recusado pela Woovi' : ($st === 0 ? 'sem conexão com a Woovi' : 'chave aceita'), 'ambiente' => strpos($c['api_base'], 'sandbox') !== false ? 'TESTES (sandbox)' : 'PRODUÇÃO'];
 }
 
-$m = $c['mail'] ?? [];
-if (!empty($m['enabled'])) {
-    try { smtp_check($m); $r['email'] = ['ok' => true, 'info' => 'login no servidor de e-mail OK']; }
-    catch (Throwable $e) { $r['email'] = ['ok' => false, 'info' => preg_replace('/\s+/', ' ', $e->getMessage())]; }
-} else {
-    $r['email'] = ['ok' => true, 'info' => 'desligado (os arquivos aparecem só no popup)'];
-}
-
 $all = true; foreach ($r as $x) if (empty($x['ok'])) $all = false;
 json_out(['ok' => $all, 'verificacoes' => $r]);

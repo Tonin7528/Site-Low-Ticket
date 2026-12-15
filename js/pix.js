@@ -1,6 +1,6 @@
 /* =====================================================================
    POPUP DE PAGAMENTO COM PIX (Woovi) — abre direto no QR Code, sem formulário
-   Chamado pelo js/main.js: LPPix.open("basic" | "complete", { cardUrl })
+   Chamado pelo js/main.js: LPPix.open("basic" | "complete")
    O backend (pasta /api) cria a cobrança e confirma o pagamento.
    ===================================================================== */
 (function () {
@@ -11,7 +11,7 @@
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck"];
   var STORE = "lp_pix_v1", RESUME_MS = 45 * 60 * 1000;
 
-  var root, state = { plan: null, cardUrl: "", id: null, timer: null, tick: null, expiresAt: 0, polls: 0, purchased: false, resumed: false, opener: null };
+  var root, state = { plan: null, id: null, timer: null, tick: null, expiresAt: 0, polls: 0, resumed: false, opener: null };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function brl(cents) { return "R$ " + (cents / 100).toFixed(2).replace(".", ","); }
@@ -80,8 +80,7 @@
     body().innerHTML =
       '<h2 class="pix__title" id="pixTitle">Não foi possível gerar o Pix</h2>' +
       '<p class="pix__hint">' + esc(msg || "Tente novamente em instantes.") + "</p>" +
-      '<button class="btn" type="button" id="pixAgain">Tentar de novo</button>' +
-      (P.cardFallback && state.cardUrl ? '<a class="pix__alt" href="' + esc(state.cardUrl) + '">Prefere pagar com cartão? Ir para o checkout seguro</a>' : "");
+      '<button class="btn" type="button" id="pixAgain">Tentar de novo</button>';
     body().querySelector("#pixAgain").addEventListener("click", create);
   }
 
@@ -101,23 +100,15 @@
     body().querySelector("#pixCode").addEventListener("focus", function (e) { e.target.select(); });
   }
 
-  function viewPaid(d) {
-    var files = (d.files || []).map(function (f) {
-      return '<a class="btn" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + esc(f.title) + "</a>";
-    }).join("");
-    var mail = d.emailSent
-      ? '<p class="pix__small">Também enviamos o acesso para o seu e-mail. Se não encontrar, olhe a caixa de spam.</p>'
-      : '<div class="pix__mail"><label for="pixMail">Quer receber os links também por e-mail?</label>' +
-        '<div class="pix__mailrow"><input id="pixMail" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com" maxlength="120">' +
-        '<button class="pix__btn2" type="button" id="pixMailGo">Enviar</button></div>' +
-        '<p class="pix__small" id="pixMailMsg" role="status" aria-live="polite">Opcional. Guarde também os links desta tela.</p></div>';
+  /* Pagamento confirmado: leva para a página de confirmação, onde estão os links do Drive */
+  function goThanks(id) {
+    stop(); clearStore();
     body().innerHTML =
       '<div class="pix__ok" aria-hidden="true">✓</div>' +
       '<h2 class="pix__title" id="pixTitle">Pagamento confirmado!</h2>' +
-      '<p class="pix__hint">Obrigado pela compra, seus arquivos já estão liberados:</p>' +
-      '<div class="pix__files">' + files + "</div>" + mail;
-    var go = body().querySelector("#pixMailGo");
-    if (go) go.addEventListener("click", function () { sendMail(d.id || state.paidId); });
+      '<div class="pix__loading" role="status"><span class="pix__spin pix__spin--lg" aria-hidden="true"></span><span>Abrindo seus arquivos…</span></div>';
+    var url = "obrigado.html?p=" + encodeURIComponent(id);
+    setTimeout(function () { window.location.href = url; }, 1200);
   }
 
   function viewEnd(title, text) {
@@ -192,7 +183,7 @@
           if (state.resumed && state.polls === 1) { create(); return; }   // pedido guardado não existe mais
           return schedulePoll(5000);
         }
-        if (j.status === "paid") { stop(); clearStore(); state.paidId = id; j.id = id; purchased(j); viewPaid(j); return; }
+        if (j.status === "paid") { goThanks(id); return; }
         if (j.status === "expired") {
           stop();
           if (state.resumed) { create(); return; }
@@ -205,35 +196,11 @@
       .catch(function () { schedulePoll(6000); });
   }
 
-  function sendMail(id) {
-    var inp = body().querySelector("#pixMail"), btn = body().querySelector("#pixMailGo"), msg = body().querySelector("#pixMailMsg");
-    var email = inp.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Informe um e-mail válido."; inp.focus(); return; }
-    btn.disabled = true; btn.textContent = "Enviando…"; msg.textContent = "";
-    fetch(API + "send-email.php", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: id, email: email })
-    }).then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function (j) {
-        if (j && j.ok) { body().querySelector(".pix__mail").innerHTML = '<p class="pix__small">Enviado para <b>' + esc(email) + "</b>. Se não encontrar, olhe a caixa de spam.</p>"; return; }
-        btn.disabled = false; btn.textContent = "Enviar"; msg.textContent = (j && j.message) || "Não foi possível enviar agora. Guarde os links desta tela.";
-      })
-      .catch(function () { btn.disabled = false; btn.textContent = "Enviar"; msg.textContent = "Sem conexão. Guarde os links desta tela."; });
-  }
-
-  function purchased(j) {
-    if (state.purchased) return; state.purchased = true;
-    if (C.tracking && C.tracking.firePurchase !== false && typeof window.fbq === "function") {
-      try { window.fbq("track", "Purchase", { value: (j.value || 0) / 100, currency: "BRL", content_name: j.planName || "" }); } catch (_) {}
-    }
-  }
-
-  function open(plan, opts) {
+  function open(plan) {
     if (!C.plans || !C.plans[plan]) return;
     build();
     stop();
-    state.plan = plan; state.id = null; state.purchased = false; state.resumed = false;
-    state.cardUrl = (opts && opts.cardUrl) || "";
+    state.plan = plan; state.id = null; state.resumed = false;
     state.opener = document.activeElement;
     root.hidden = false;
     document.documentElement.classList.add("pix-open");

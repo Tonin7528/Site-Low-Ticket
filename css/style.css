@@ -388,3 +388,13 @@ html.pix-open, html.pix-open body { overflow: hidden; }
 .pix__btn2 { flex: none; min-height: 52px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 800; font-size: 15px; }
 .pix__btn2:disabled { opacity: .6; }
 .pix__btn2:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* ---------- Página de confirmação (obrigado.html) ---------- */
+.thanks-page { background: var(--bg-soft); }
+.thanks { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
+.thanks__card { width: 100%; max-width: 480px; background: #fff; border-radius: 24px; box-shadow: var(--shadow-lg); padding: 32px 22px 26px; }
+.thanks__title { font-size: 26px; line-height: 1.2; font-weight: 800; text-align: center; margin: 4px 0 12px; text-wrap: balance; }
+.thanks__tip { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.thanks__tip b { color: var(--text); }
+.thanks__card .btn--ghost { margin-top: 8px; }
+.thanks__card a:not(.btn) { color: var(--primary-dark); font-weight: 600; }

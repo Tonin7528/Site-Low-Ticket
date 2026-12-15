@@ -12,7 +12,6 @@ if (!$o) fail(404, 'not_found');
 $out = ['ok' => true, 'status' => $o['status']];
 if ($o['status'] === 'paid') {
     $out['files'] = plan_files($o['plan']);
-    $out['emailSent'] = !empty($o['email_sent']);
     $out['value'] = (int)$o['value'];
     $out['planName'] = cfg()['plans'][$o['plan']]['name'] ?? '';
 }

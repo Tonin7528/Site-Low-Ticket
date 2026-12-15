@@ -243,14 +243,16 @@
     if (!a) return;
     e.preventDefault();
     var plan = a.getAttribute("data-buy"), url = checkoutUrl(plan);
-    // Pagamento com Pix dentro da página (popup), quando ativado em config.js > pix.enabled
-    if (C.pix && C.pix.enabled && window.LPPix) {
+    // Pagamento com Pix dentro da página (popup que abre direto no QR Code)
+    if (C.pix && C.pix.enabled) {
+      if (!window.LPPix) { toast("Não foi possível abrir o pagamento. Atualize a página e tente de novo."); return; }
       if (C.tracking && C.tracking.fireInitiateCheckout && typeof window.fbq === "function") {
         try { window.fbq("track", "InitiateCheckout", { content_name: C.plans[plan].name, value: parseFloat(String(C.plans[plan].price).replace(/\./g, "").replace(",", ".")) || 0, currency: "BRL" }); } catch (_) {}
       }
-      window.LPPix.open(plan, { cardUrl: (url && url !== "#") ? url : "" });
+      window.LPPix.open(plan);
       return;
     }
+    // (modo antigo, com pix.enabled = false) abre um checkout externo
     if (!url || url === "#") { toast("Configure o link de checkout em js/config.js (plans." + plan + ".checkoutUrl)"); return; }
     if (C.tracking && C.tracking.fireInitiateCheckout && typeof window.fbq === "function") {
       try { window.fbq("track", "InitiateCheckout", { content_name: C.plans[plan].name, value: parseFloat(String(C.plans[plan].price).replace(/\./g, "").replace(",", ".")) || 0, currency: "BRL" }); } catch (_) {}

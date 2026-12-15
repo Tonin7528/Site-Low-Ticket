@@ -46,17 +46,21 @@ window.LP_CONFIG = {
      Os scripts em si ficam no <head> do index.html (blocos comentados).
      Aqui você só controla o evento disparado ao clicar em comprar. */
   /* ---------- Pagamento com Pix dentro da página (Woovi) ----------
-     O backend fica na pasta /api (PHP). A chave da Woovi e os links dos arquivos ficam
-     no servidor, FORA do site (veja o README, seção "Pagamento com Pix"). */
+     O botão abre um popup direto no QR Code. Depois de pago, a pessoa vai para obrigado.html,
+     onde estão os links do Drive. O backend fica na pasta /api (PHP); a chave da Woovi e os
+     links do Drive ficam no servidor, FORA do site (veja o README, seção "Pagamento com Pix"). */
   pix: {
-    enabled: true,        // false = os botões voltam a abrir o checkout externo (checkoutUrl)
-    endpoint: "api/",     // pasta do backend
-    cardFallback: true    // mostra "Prefere pagar com cartão?" no popup, levando ao checkoutUrl do plano
+    enabled: true,        // false = os botões abrem um checkout externo (checkoutUrl dos planos)
+    endpoint: "api/"      // pasta do backend
   },
+
+  /* Canal de atendimento mostrado na página de confirmação (opcional). Deixe url vazia para não mostrar.
+     Exemplo: { text: "Falar com o suporte no WhatsApp", url: "https://wa.me/55DDDNUMERO" } */
+  support: { text: "Falar com o suporte", url: "" },
 
   tracking: {
     fireInitiateCheckout: true,   // dispara fbq('track','InitiateCheckout') se o Pixel estiver instalado
-    firePurchase: true,           // dispara fbq('track','Purchase') quando o Pix é confirmado (se o Pixel estiver instalado)
+    firePurchase: true,           // dispara fbq('track','Purchase') na página obrigado.html (se o Pixel estiver instalado)
     forwardQueryString: true      // repassa UTMs/parâmetros da URL para o link do checkout
   },
 
@@ -144,11 +148,11 @@ window.LP_CONFIG = {
       currency: "R$",
       oldPrice: "67,90",                         // opcional: preço "de" riscado (ex.: "97,00")
       priceNote: "pagamento único",
-      checkoutUrl: "https://pay.cakto.com.br/s24vmdn",                     // link do checkout do Plano Básico
+      checkoutUrl: "#",                     // não usado: o checkout é o Pix (só vale com pix.enabled = false)
       buttonText: "QUERO O PLANO BÁSICO",
       features: [
         "Produto principal completo",
-        "Acesso imediato por e-mail",
+        "Acesso imediato após o pagamento",
         "Acesso pelo celular e computador",
         "Garantia de 30 dias"
       ]
@@ -163,7 +167,7 @@ window.LP_CONFIG = {
       currency: "R$",
       oldPrice: "97,00",                         // opcional
       priceNote: "pagamento único",
-      checkoutUrl: "https://pay.cakto.com.br/379jd96_1461715",                     // link do checkout do Plano Completo
+      checkoutUrl: "#",                     // não usado: o checkout é o Pix (só vale com pix.enabled = false)
       buttonText: "QUERO O PLANO COMPLETO",
       materialsCount: "4 materiais",         // destaque da quantidade recebida
       bonusesValue: "",                     // valor percebido dos bônus (ex.: "R$ 135,00"). "" oculta.
@@ -172,7 +176,7 @@ window.LP_CONFIG = {
         "BÔNUS 1 — Livro de Orações Infantil (menino e menina) + passo a passo da montagem",
         "BÔNUS 2 — Mini Bíblia Chaveiro + passo a passo da montagem",
         "BÔNUS 3 — Planner Semanal Capivara - 2027 + passo a passo da montagem",
-        "Acesso imediato por e-mail",
+        "Acesso imediato após o pagamento",
         "Garantia de 30 dias"
       ]
     }
@@ -207,11 +211,11 @@ window.LP_CONFIG = {
   faq: {
     title: "Perguntas frequentes",
     items: [
-      { q: "Como vou receber meu produto?",    a: "Após a confirmação do pagamento, você recebe o acesso no e-mail informado na compra. Confira também a caixa de spam." },
+      { q: "Como vou receber meu produto?",    a: "Assim que o Pix é confirmado, você é levado automaticamente para uma página com o link do Google Drive para baixar os arquivos. Guarde o endereço dessa página para acessar de novo quando quiser." },
       { q: "O produto é físico ou digital?",   a: "É 100% digital. Não há envio pelos Correios: todo o conteúdo é liberado online." },
-      { q: "Como faço para acessar os arquivos?", a: "Pelo link recebido no e-mail você acessa e baixa os materiais. Descreva aqui o passo a passo da sua plataforma." },
+      { q: "Como faço para acessar os arquivos?", a: "Na página de confirmação, toque no botão para abrir a pasta no Google Drive e baixe os arquivos. Depois é só imprimir e montar, seguindo o passo a passo." },
       { q: "Posso acessar pelo celular?",      a: "Sim. O conteúdo pode ser acessado pelo celular, tablet ou computador." },
-      { q: "Como funciona a garantia?",        a: "Você tem 30 dias de garantia, contados a partir da data da compra. Se não ficar satisfeito, é só solicitar o reembolso dentro desse prazo pelo suporte informado no e-mail de acesso, e devolvemos o valor pago." }
+      { q: "Como funciona a garantia?",        a: "Você tem 30 dias de garantia, contados a partir da data da compra. Se não ficar satisfeito, é só solicitar o reembolso dentro desse prazo pelo nosso canal de atendimento, e devolvemos o valor pago." }
     ]
   },
 
