@@ -10,7 +10,7 @@
  * Este arquivo é PHP e o servidor bloqueia o acesso direto a ele (api/.htaccess).
  */
 return [
-    'abacatepay_key' => 'key_EEgWftD5wAdfRdQ6agyNA3d2',
+    'abacatepay_key' => 'abc_dev_BRYK5ngpDutZU5uqef310uqA',
 
     // Usado para abrir: https://SEU-DOMINIO/api/health.php?k=ESTE_CODIGO
     'webhook_token' => 'b3fa9fa342b2d3b9c1a5e00d83d40bf629416e9f1eaac772',
