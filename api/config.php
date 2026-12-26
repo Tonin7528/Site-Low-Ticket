@@ -25,14 +25,14 @@ return [
             'name'  => 'Plano Básico',
             'value' => 990,
             'files' => [
-                ['title' => 'Baixar meus arquivos', 'url' => 'https://drive.google.com/COLE-O-LINK-DO-PLANO-BASICO'],
+                ['title' => 'Baixar meus arquivos', 'url' => 'https://drive.google.com/drive/folders/1WW-gE2_1PVpByv0QHr38ndv8v_EJe4Vt?usp=sharing'],
             ],
         ],
         'complete' => [
             'name'  => 'Plano Completo',
             'value' => 1990,
             'files' => [
-                ['title' => 'Baixar meus arquivos', 'url' => 'https://drive.google.com/COLE-O-LINK-DO-PLANO-COMPLETO'],
+                ['title' => 'Baixar meus arquivos', 'url' => 'https://drive.google.com/drive/folders/1WW-gE2_1PVpByv0QHr38ndv8v_EJe4Vt?usp=sharing'],
                 // Pode ter mais de um botão, por exemplo para os bônus:
                 // ['title' => 'Baixar os bônus', 'url' => 'https://drive.google.com/...'],
             ],
