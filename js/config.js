@@ -65,7 +65,7 @@ window.LP_CONFIG = {
      O cronômetro começa em "minutes" minutos a cada nova visita e para em 00:00.
      Use somente se a oferta realmente tiver prazo (veja README). */
   offer: {
-    enabled: true,
+    enabled: false,   // false = sem a faixa vermelha de oferta no topo
     label: "OFERTA IMPERDÍVEL • SOMENTE HOJE",
     minutes: 15
   },
@@ -73,7 +73,7 @@ window.LP_CONFIG = {
   /* ---------- SEÇÃO 1 — HERO ---------- */
   hero: {
     title: "Bloquinhos Dobráveis Cristãos <mark>+ de 100 artes diferentes</mark>",
-    subtitle: "Artes prontas com versículos e histórias bíblicas para você imprimir e montar seus próprios bloquinhos dobráveis, com 1, 2 ou 3 miolos. Receba os arquivos digitais na hora.",
+    subtitle: "",   // vazio = sem subtítulo abaixo do título
     image: "img/produtos.webp",
     imageAlt: "Todos os materiais que você vai receber",
     buttonText: "QUERO ACESSAR AGORA",

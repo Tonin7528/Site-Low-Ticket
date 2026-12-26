@@ -77,7 +77,7 @@
   $("#hero").innerHTML =
     '<div class="container hero__inner">' +
       "<h1>" + h.title + "</h1>" +
-      '<p class="hero__sub">' + h.subtitle + "</p>" +
+      (h.subtitle ? '<p class="hero__sub">' + h.subtitle + "</p>" : "") +
       '<div class="hero__img"><img src="' + h.image + '" alt="' + h.imageAlt + '" width="1100" height="863" fetchpriority="high"></div>' +
       '<div class="hero__cta">' +
         '<a class="btn btn--pulse" href="#plano-completo" data-scroll>' + h.buttonText + "</a>" +
