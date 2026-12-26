@@ -88,18 +88,20 @@
   // 2. CONTEÚDO (carrossel)
   var ct = C.content;
   function cimg(src, alt) { return '<img src="' + src + '" alt="' + (alt || "") + '" decoding="async" draggable="false">'; }
-  function carouselItem(i) { return '<div class="carousel__item">' + cimg(i.src, i.alt) + "</div>"; }
+  function carouselItem(i, hidden) { return '<div class="carousel__item"' + (hidden ? ' aria-hidden="true"' : "") + ">" + cimg(i.src, hidden ? "" : i.alt) + "</div>"; }
+  // Duas faixas que andam sozinhas, sem parar: a de cima vai para a esquerda e a de baixo para a direita.
+  // A de baixo usa as mesmas artes em outra ordem, para não ficarem lado a lado iguais.
+  var imgsA = ct.images.slice(), k = Math.floor(imgsA.length / 2);
+  var imgsB = imgsA.slice(k).concat(imgsA.slice(0, k)).reverse();
+  function marquee(list, dir) {
+    return '<div class="marquee" data-dir="' + dir + '" aria-hidden="' + (dir > 0 ? "false" : "true") + '">' +
+      '<div class="marquee__row">' + list.map(function (i) { return carouselItem(i, false); }).join("") +
+      list.map(function (i) { return carouselItem(i, true); }).join("") + "</div></div>";
+  }
   $("#conteudo").innerHTML =
     '<div class="container">' + head(ct.title, ct.subtitle) + "</div>" +
-    '<div class="carousel reveal" aria-roledescription="carrossel" aria-label="' + ct.title + '">' +
-      '<div class="carousel__track" id="track" tabindex="0">' +
-        ct.images.map(carouselItem).join("") +
-        ct.images.map(function (i) { return '<div class="carousel__item" aria-hidden="true">' + cimg(i.src, "") + "</div>"; }).join("") +
-      "</div>" +
-      '<div class="carousel__ctrl">' +
-        '<button class="carousel__btn" id="prev" aria-label="Anterior">' + icon("left") + "</button>" +
-        '<button class="carousel__btn" id="next" aria-label="Próximo">' + icon("right") + "</button>" +
-      "</div>" +
+    '<div class="carousel reveal" role="group" aria-roledescription="carrossel" aria-label="' + ct.title + '">' +
+      marquee(imgsA, 1) + marquee(imgsB, -1) +
     "</div>";
 
   // 3. BÔNUS
@@ -269,90 +271,35 @@
     if (open) { item.classList.add("is-open"); q.setAttribute("aria-expanded", "true"); }
   });
 
-  // Carrossel (rolagem automática contínua + arrastar + botões)
+  // Carrossel: duas faixas em movimento contínuo (uma para cada lado). Não param ao tocar, clicar ou rolar a página.
   (function carousel() {
-    var track = $("#track"); if (!track) return;
+    var rows = [].slice.call(document.querySelectorAll(".marquee"));
     var speed = Number(C.content.autoplaySpeed) || 0;
-    // Por padrão o movimento automático roda mesmo com "reduzir animações" ligado no celular
-    // (muitos aparelhos ativam isso sem querer, no modo economia de bateria). Para respeitar, use respectReducedMotion: true.
     var reduce = !!C.content.respectReducedMotion && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var pxPerSec = speed * 60, lastT = 0;
-    var pos = 0, paused = false, resumeTimer, dragging = false, startX = 0, startLeft = 0, moved = false;
-
-    function half() { return track.scrollWidth / 2; }
-    function wrap() { var h = half(); if (pos >= h) pos -= h; else if (pos < 0) pos += h; }
-    function pause() { paused = true; clearTimeout(resumeTimer); }
-    function resumeLater(ms) { clearTimeout(resumeTimer); resumeTimer = setTimeout(function () { pos = track.scrollLeft; paused = false; }, ms || 2500); }
-
-    // Velocidade por tempo (px/s), igual em telas de 60 e 120 Hz e sem engasgar se um quadro atrasar
+    if (!rows.length || speed <= 0 || reduce) return;
+    var pxPerSec = speed * 60;           // velocidade por tempo: igual em telas de 60 e 120 Hz
+    var st = rows.map(function (el) {
+      return { row: el.firstChild, dir: Number(el.getAttribute("data-dir")) || 1, pos: 0, half: 0 };
+    });
+    function measure() { st.forEach(function (o) { o.half = o.row.scrollWidth / 2; }); }
+    var lastT = 0;
     function tick(t) {
       var dt = lastT ? Math.min(t - lastT, 64) : 16; lastT = t;
-      if (!paused && !dragging && speed > 0 && !reduce && !document.hidden) {
-        pos += pxPerSec * dt / 1000; wrap(); track.scrollLeft = pos;
-      }
+      st.forEach(function (o) {
+        if (!o.half) return;
+        o.pos = (o.pos + pxPerSec * dt / 1000) % o.half;
+        var x = o.dir > 0 ? -o.pos : o.pos - o.half;   // dir 1: vai para a esquerda; dir -1: vai para a direita
+        o.row.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)";
+      });
       requestAnimationFrame(tick);
     }
-
-    // Toque / rolagem manual: pausa e retoma depois
-    track.addEventListener("touchstart", pause, { passive: true });
-    track.addEventListener("touchend", function () { resumeLater(2500); }, { passive: true });
-    track.addEventListener("wheel", function () { pause(); resumeLater(2500); }, { passive: true });
-    track.addEventListener("focus", pause);
-    track.addEventListener("blur", function () { resumeLater(800); });
-    track.addEventListener("scroll", function () {
-      if (paused || dragging) {
-        pos = track.scrollLeft;
-        // loop infinito também durante a rolagem manual
-        var h = half();
-        if (track.scrollLeft >= h) { track.scrollLeft -= h; pos = track.scrollLeft; }
-        else if (track.scrollLeft <= 0 && h) { track.scrollLeft += h; pos = track.scrollLeft; }
-      }
-    }, { passive: true });
-
-    // Arrastar com o mouse (desktop)
-    track.addEventListener("mousedown", function (e) {
-      dragging = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
-      track.classList.add("is-dragging"); pause();
-    });
-    window.addEventListener("mousemove", function (e) {
-      if (!dragging) return;
-      var dx = e.clientX - startX; if (Math.abs(dx) > 3) moved = true;
-      track.scrollLeft = startLeft - dx;
-    });
-    window.addEventListener("mouseup", function () {
-      if (!dragging) return; dragging = false; track.classList.remove("is-dragging"); resumeLater(2500);
-    });
-    track.addEventListener("mouseenter", function () { pause(); });
-    track.addEventListener("mouseleave", function () { if (!dragging) resumeLater(600); });
-
-    // Botões / teclado
-    function step(dir) {
-      pause();
-      var w = track.querySelector(".carousel__item").offsetWidth + 14;
-      var target = track.scrollLeft + dir * w * 2;
-      track.scrollTo({ left: target, behavior: "smooth" });
-      resumeLater(3500);
-    }
-    $("#prev").addEventListener("click", function () { if (track.scrollLeft < 5) track.scrollLeft += half(); step(-1); });
-    $("#next").addEventListener("click", function () { step(1); });
-    track.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-    });
-
-    // Só anima quando visível
-    if ("IntersectionObserver" in window) {
-      var vis = true;
-      new IntersectionObserver(function (en) { vis = en[0].isIntersecting; if (!vis) pause(); else resumeLater(300); }).observe(track);
-    }
-
-    // Começa depois de renderizar
+    function start() { measure(); lastT = 0; requestAnimationFrame(tick); }
+    window.addEventListener("resize", measure);
     window.addEventListener("load", function () {
-      pos = track.scrollLeft; requestAnimationFrame(tick);
-      // Pré-decodifica as imagens para não travar quando entram na tela
-      track.querySelectorAll("img").forEach(function (im) { if (im.decode) im.decode().catch(function () {}); });
+      measure();
+      document.querySelectorAll(".marquee img").forEach(function (im) { if (im.decode) im.decode().then(measure).catch(function () {}); });
     });
-    if (document.readyState === "complete") { requestAnimationFrame(tick); }
+    start();
   })();
 
   // Animações de entrada

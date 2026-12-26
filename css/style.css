@@ -82,7 +82,7 @@ a { color: inherit; }
 }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(22, 163, 74, .38); filter: brightness(1.04); }
 .btn:active { transform: translateY(0) scale(.99); }
-.btn:focus-visible, .faq__q:focus-visible, .carousel__btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.btn:focus-visible, .faq__q:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 .btn--pulse { animation: pulse 2.4s ease-in-out infinite; }
 .btn--ghost { background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); box-shadow: none; }
 .btn--ghost:hover { background: var(--bg-soft); box-shadow: none; }
@@ -115,31 +115,16 @@ a { color: inherit; }
 .trust li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .trust .ico { color: var(--cta); }
 
-/* ---------- Carrossel ---------- */
-.carousel { position: relative; }
-.carousel__track {
-  display: flex; gap: 14px; overflow-x: auto; padding: 8px 20px 18px;
-  scrollbar-width: none; -ms-overflow-style: none;
-  -webkit-overflow-scrolling: touch; cursor: grab; touch-action: pan-x pan-y;
-  user-select: none; -webkit-user-select: none; will-change: scroll-position;
-}
-.carousel__track::-webkit-scrollbar { display: none; }
-.carousel__track.is-dragging { cursor: grabbing; }
+/* ---------- Carrossel (duas faixas em movimento contínuo) ---------- */
+.carousel { position: relative; display: grid; gap: 14px; overflow: hidden; padding: 8px 0 18px; }
+.marquee { overflow: hidden; touch-action: pan-y; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.marquee__row { display: flex; width: max-content; will-change: transform; transform: translate3d(0, 0, 0); }
 .carousel__item {
-  flex: 0 0 auto; width: 225px; aspect-ratio: 5 / 7; border-radius: 16px; overflow: hidden;
+  flex: 0 0 auto; width: 225px; aspect-ratio: 5 / 7; margin-right: 14px; border-radius: 16px; overflow: hidden;
   background: #fff; box-shadow: 0 4px 14px rgba(15, 23, 42, .10); border: 1px solid var(--line);
   transform: translateZ(0); contain: layout paint;
 }
 .carousel__item img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
-.carousel__item:hover { box-shadow: 0 8px 20px rgba(15, 23, 42, .14); }
-.carousel__ctrl { display: flex; justify-content: center; gap: 12px; margin-top: 4px; }
-.carousel__btn {
-  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff;
-  display: grid; place-items: center; color: var(--primary-dark); box-shadow: var(--shadow);
-  transition: transform .2s ease, background .2s ease;
-}
-.carousel__btn:hover { background: var(--bg-soft); transform: scale(1.06); }
-.carousel__btn .ico { width: 20px; height: 20px; }
 
 /* ---------- Bônus ---------- */
 .bonus-list { display: grid; gap: 18px; }
@@ -307,7 +292,6 @@ a { color: inherit; }
   .hero__cta .trust { justify-content: flex-start; }
   .hero__cta .btn { max-width: 380px; }
   .carousel__item { width: 315px; }
-  .carousel__track { padding-left: max(20px, calc((100vw - 1080px) / 2 + 20px)); }
   .bonus-list { grid-template-columns: repeat(3, 1fr); }
   .plans { grid-template-columns: 1fr 1.08fr; max-width: 860px; margin: 0 auto; align-items: stretch; }
   .plan--complete { order: 0; transform: translateY(-8px); }

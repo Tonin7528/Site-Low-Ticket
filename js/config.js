@@ -87,7 +87,7 @@ window.LP_CONFIG = {
   /* ---------- SEÇÃO 2 — O QUE VOCÊ VAI RECEBER ---------- */
   content: {
     title: "Veja o que você vai receber",
-    subtitle: "Uma prévia dos materiais que fazem parte do produto. Arraste para o lado para ver mais.",
+    subtitle: "Uma prévia dos materiais que fazem parte do produto.",
     /* Imagens verticais (proporção sugerida 5:7). Pode ter quantas quiser. */
     images: [
       { src: "img/conteudo-01.jpg", alt: "Bloquinho Como Noé" },
@@ -108,7 +108,7 @@ window.LP_CONFIG = {
       { src: "img/conteudo-16.jpg", alt: "Miolo Importante e Para lembrar" },
       { src: "img/conteudo-17.jpg", alt: "Miolo liso, capivara" }
     ],
-    autoplaySpeed: 0.6,  // velocidade do movimento automático (0 desliga). 0.4 = lento, 1 = rápido
+    autoplaySpeed: 0.9,  // velocidade do movimento automático (0 desliga). 0.5 = lento, 1.5 = rápido
     respectReducedMotion: false  // true = não anda sozinho quando o aparelho está com "reduzir animações"
   },
 
