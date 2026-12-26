@@ -1,8 +1,8 @@
 <?php
 /*
- * CONFIGURAÇÃO DO PIX (AbacatePay) — MODO DE TESTE
+ * CONFIGURAÇÃO DO PIX (AbacatePay) — PRODUÇÃO (valores reduzidos para teste)
  *
- * Esta é uma chave de TESTE (dev). Antes de vender de verdade:
+ * ATENÇÃO: chave de PRODUÇÃO, cobra dinheiro de verdade. Antigamente era de teste (dev). Antes de vender de verdade:
  *  1) troque por uma chave de produção;
  *  2) mova este arquivo para FORA do site: ~/domains/SEU-DOMINIO/private/config.php
  *     (o site usa esse caminho primeiro, se ele existir);
@@ -10,7 +10,7 @@
  * Este arquivo é PHP e o servidor bloqueia o acesso direto a ele (api/.htaccess).
  */
 return [
-    'abacatepay_key' => 'abc_dev_BRYK5ngpDutZU5uqef310uqA',
+    'abacatepay_key' => 'abc_prod_X2G2npudAB56JnWDSrdcxPxK',
 
     // Usado para abrir: https://SEU-DOMINIO/api/health.php?k=ESTE_CODIGO
     'webhook_token' => 'b3fa9fa342b2d3b9c1a5e00d83d40bf629416e9f1eaac772',
@@ -23,14 +23,14 @@ return [
     'plans' => [
         'basic' => [
             'name'  => 'Plano Básico',
-            'value' => 990,
+            'value' => 190,    // TESTE (preço da página: 9,90) - volte para 990
             'files' => [
                 ['title' => 'Baixar meus arquivos', 'url' => 'https://drive.google.com/COLE-O-LINK-DO-PLANO-BASICO'],
             ],
         ],
         'complete' => [
             'name'  => 'Plano Completo',
-            'value' => 1990,
+            'value' => 290,    // TESTE (preço da página: 19,90) - volte para 1990
             'files' => [
                 ['title' => 'Baixar meus arquivos', 'url' => 'https://drive.google.com/COLE-O-LINK-DO-PLANO-COMPLETO'],
                 // Pode ter mais de um botão, por exemplo para os bônus:
