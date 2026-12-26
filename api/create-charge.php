@@ -1,5 +1,5 @@
 <?php
-/* Cria a cobrança Pix (Woovi ou AbacatePay, conforme o arquivo de configuração) e devolve o QR Code e o código "copia e cola". */
+/* Cria a cobrança Pix na AbacatePay e devolve o QR Code e o código "copia e cola" e devolve o QR Code e o código "copia e cola". */
 define('LP_API', 1);
 require __DIR__ . '/_lib.php';
 
@@ -23,44 +23,25 @@ if ($email !== '' && (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($emai
 throttle();
 
 $id = bin2hex(random_bytes(16));
-$gateway = $c['gateway'] ?? 'woovi';
-$gid = $id; $brCode = null; $qrImage = null; $payLink = null; $expires = null;
+$gateway = 'abacatepay';
 
-if ($gateway === 'abacatepay') {
-    $payload = [
-        'amount'      => (int)$plan['value'],          // em centavos, definido aqui no servidor
-        'description' => mb_substr($plan['name'], 0, 37),
-        'metadata'    => ['externalId' => $id],
-    ];
-    if (!empty($c['expires_in'])) $payload['expiresIn'] = (int)$c['expires_in'];
-    list($st, $res) = abacate('POST', '/pixQrCode/create', $payload);
-    $d = is_array($res) ? ($res['data'] ?? []) : [];
-    $brCode = $d['brCode'] ?? null;
-    $gid = $d['id'] ?? null;
-    $qrImage = $d['brCodeBase64'] ?? null;
-    if ($qrImage && strpos($qrImage, 'data:') !== 0) $qrImage = 'data:image/png;base64,' . $qrImage;
-    $expires = $d['expiresAt'] ?? null;
-    if (!in_array($st, [200, 201], true) || !$brCode || !$gid) {
-        log_err('create-charge (abacatepay) falhou: http ' . $st . ' ' . substr(json_encode($res), 0, 400));
-        fail(502, 'gateway', 'Não foi possível gerar o Pix agora. Tente novamente em instantes.');
-    }
-} else {
-    $payload = [
-        'correlationID' => $id,
-        'value'         => (int)$plan['value'],   // em centavos, definido aqui no servidor
-        'comment'       => mb_substr($plan['name'], 0, 120),
-    ];
-    $customer = array_filter(['name' => $name, 'email' => $email], function ($v) { return $v !== ''; });
-    if ($customer) $payload['customer'] = $customer;
-    if (!empty($c['expires_in'])) $payload['expiresIn'] = (int)$c['expires_in'];
-    list($st, $res) = woovi('POST', '/charge', $payload);
-    $charge = is_array($res) ? ($res['charge'] ?? []) : [];
-    $brCode = $charge['brCode'] ?? ($res['brCode'] ?? null);
-    if (!in_array($st, [200, 201], true) || !$brCode) {
-        log_err('create-charge falhou: http ' . $st . ' ' . substr(json_encode($res), 0, 400));
-        fail(502, 'gateway', 'Não foi possível gerar o Pix agora. Tente novamente em instantes.');
-    }
-    $qrImage = $charge['qrCodeImage'] ?? null; $payLink = $charge['paymentLinkUrl'] ?? null; $expires = $charge['expiresDate'] ?? null;
+$payload = [
+    'amount'      => (int)$plan['value'],          // em centavos, definido aqui no servidor
+    'description' => mb_substr($plan['name'], 0, 37),
+    'metadata'    => ['externalId' => $id],
+];
+if (!empty($c['expires_in'])) $payload['expiresIn'] = (int)$c['expires_in'];
+list($st, $res) = abacate('POST', '/pixQrCode/create', $payload);
+$d = is_array($res) ? ($res['data'] ?? []) : [];
+$brCode = $d['brCode'] ?? null;
+$gid = $d['id'] ?? null;
+$qrImage = $d['brCodeBase64'] ?? null;
+if ($qrImage && strpos($qrImage, 'data:') !== 0) $qrImage = 'data:image/png;base64,' . $qrImage;
+$payLink = null;
+$expires = $d['expiresAt'] ?? null;
+if (!in_array($st, [200, 201], true) || !$brCode || !$gid) {
+    log_err('create-charge falhou: http ' . $st . ' ' . substr(json_encode($res), 0, 400));
+    fail(502, 'gateway', 'Não foi possível gerar o Pix agora. Tente novamente em instantes.');
 }
 
 $utm = [];

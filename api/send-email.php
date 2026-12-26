@@ -13,7 +13,7 @@ $email = trim((string)($in['email'] ?? ''));
 if (!valid_id($id) || !order_load($id)) fail(404, 'not_found');
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 120) fail(400, 'email', 'Informe um e-mail válido.');
 
-$o = verify_and_deliver($id, true);    // confirma o pagamento direto na Woovi
+$o = verify_and_deliver($id, true);    // confirma o pagamento direto na AbacatePay
 if (!$o || ($o['status'] ?? '') !== 'paid') fail(402, 'not_paid', 'O pagamento ainda não foi confirmado.');
 
 $result = order_locked($id, function ($o) use ($email) {

@@ -1,4 +1,4 @@
 Options -Indexes
-<FilesMatch "^(_lib\.php|woovi\.config\.example\.php)$">
+<FilesMatch "^(_lib\.php|config\.php)$">
   Require all denied
 </FilesMatch>

@@ -45,8 +45,8 @@ window.LP_CONFIG = {
   /* ---------- Rastreamento (Meta Pixel e UTMify) ----------
      Os scripts em si ficam no <head> do index.html (blocos comentados).
      Aqui você só controla o evento disparado ao clicar em comprar. */
-  /* ---------- Pagamento com Pix dentro da página (Woovi) ----------
-     O backend fica na pasta /api (PHP). A chave da Woovi e os links dos arquivos ficam
+  /* ---------- Pagamento com Pix dentro da página (AbacatePay) ----------
+     O backend fica na pasta /api (PHP). A chave da AbacatePay e os links dos arquivos ficam
      no servidor, FORA do site (veja o README, seção "Pagamento com Pix"). */
   pix: {
     enabled: true,        // false = os botões voltam a abrir o checkout externo (checkoutUrl)

@@ -1,5 +1,5 @@
 <?php
-/* Biblioteca interna do pagamento com Pix (Woovi). Não é chamada diretamente. */
+/* Biblioteca interna do pagamento com Pix (AbacatePay). Não é chamada diretamente. */
 if (!defined('LP_API')) { http_response_code(404); exit; }
 
 mb_internal_encoding('UTF-8');
@@ -8,17 +8,17 @@ mb_internal_encoding('UTF-8');
 function cfg() {
     static $c = null;
     if ($c !== null) return $c;
-    $path = getenv('LP_CONFIG') ?: dirname(__DIR__, 2) . '/private/woovi.php';
+    // Ordem: variável LP_CONFIG (testes), private/config.php (fora do site, recomendado) e api/config.php (teste)
+    $path = getenv('LP_CONFIG');
+    if (!$path) {
+        $priv = dirname(__DIR__, 2) . '/private/config.php';
+        $path = is_file($priv) ? $priv : __DIR__ . '/config.php';
+    }
     if (!is_file($path)) fail(500, 'config_missing');
     $c = require $path;
-    if (!is_array($c) || empty($c['plans'])) fail(500, 'config_invalid');
-    $c += ['gateway' => 'woovi'];   // 'woovi' ou 'abacatepay'
-    if ($c['gateway'] === 'abacatepay') {
-        if (empty($c['abacatepay_key'])) fail(500, 'config_invalid');
-        $c += ['abacatepay_base' => 'https://api.abacatepay.com/v1'];
-    } elseif (empty($c['app_id'])) fail(500, 'config_invalid');
+    if (!is_array($c) || empty($c['abacatepay_key']) || empty($c['plans'])) fail(500, 'config_invalid');
     $c += [
-        'api_base'    => 'https://api.woovi.com/api/v1',
+        'abacatepay_base' => 'https://api.abacatepay.com/v1',
         'store_dir'   => dirname(__DIR__, 2) . '/private/orders',
         'expires_in'  => null,
         'webhook_token' => '',
@@ -98,30 +98,7 @@ function throttle() {
     file_put_contents($f, json_encode($hits), LOCK_EX);
 }
 
-/* ---------- Chamadas à Woovi ---------- */
-function woovi($method, $path, $body = null) {
-    $c = cfg();
-    $url = rtrim($c['api_base'], '/') . $path;
-    $ch = curl_init($url);
-    $headers = ['Authorization: ' . $c['app_id'], 'Accept: application/json'];
-    if ($body !== null) $headers[] = 'Content-Type: application/json';
-    curl_setopt_array($ch, [
-        CURLOPT_CUSTOMREQUEST  => $method,
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_HTTPHEADER     => $headers,
-        CURLOPT_TIMEOUT        => 20,
-        CURLOPT_CONNECTTIMEOUT => 8,
-    ]);
-    if ($body !== null) curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body, JSON_UNESCAPED_UNICODE));
-    $raw = curl_exec($ch);
-    $status = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    $err = curl_error($ch);
-    curl_close($ch);
-    if ($raw === false) { log_err("woovi $method $path curl: $err"); return [0, null]; }
-    return [$status, json_decode($raw, true)];
-}
-
-/* ---------- Entrega ---------- */
+/* ---------- Chamadas à AbacatePay ---------- */
 /* AbacatePay: Authorization Bearer. Respostas vêm como {"data": ..., "error": ...} */
 function abacate($method, $path, $body = null) {
     $c = cfg();
@@ -155,7 +132,7 @@ function plan_files($planKey) {
 }
 
 /**
- * Confirma o pagamento direto na Woovi (nunca confia no navegador nem no corpo do webhook).
+ * Confirma o pagamento direto na AbacatePay (nunca confia no navegador nem no corpo do webhook).
  * Se estiver pago: marca o pedido, e envia o e-mail uma única vez.
  * $force = true (webhook) ignora a trava de 3 segundos, usada só para as consultas do popup.
  */
@@ -164,37 +141,26 @@ function verify_and_deliver($id, $force = false) {
     if (!$order) return null;
     if (($order['status'] ?? '') === 'paid') return $order;
 
-    // não consulta a Woovi mais de uma vez a cada 3 segundos por pedido
+    // não consulta a AbacatePay mais de uma vez a cada 3 segundos por pedido
     $last = (int)($order['checked_at'] ?? 0);
     if (!$force && time() - $last < 3 && ($order['status'] ?? '') === 'pending') return $order;
 
-    if (($order['gateway'] ?? 'woovi') === 'abacatepay') {
-        list($st, $res) = abacate('GET', '/pixQrCode/check?id=' . rawurlencode((string)($order['gateway_id'] ?? '')));
-        $d = is_array($res) ? ($res['data'] ?? null) : null;
-        if ($st !== 200 || !is_array($d)) {
-            order_locked($id, function ($o) { $o['checked_at'] = time(); return $o; });
-            return order_load($id);
-        }
-        $a = strtoupper((string)($d['status'] ?? ''));
-        $wstatus = $a === 'PAID' ? 'COMPLETED' : (in_array($a, ['EXPIRED', 'CANCELLED'], true) ? 'EXPIRED' : 'PENDING');
-        $wvalue = null;   // o valor já foi fixado pelo servidor na hora de criar o Pix
-    } else {
-    list($st, $res) = woovi('GET', '/charge/' . rawurlencode($id));
-    if ($st !== 200 || !is_array($res)) {
+    list($st, $res) = abacate('GET', '/pixQrCode/check?id=' . rawurlencode((string)($order['gateway_id'] ?? '')));
+    $d = is_array($res) ? ($res['data'] ?? null) : null;
+    if ($st !== 200 || !is_array($d)) {
         order_locked($id, function ($o) { $o['checked_at'] = time(); return $o; });
         return order_load($id);
     }
-    $charge = $res['charge'] ?? $res;
-    $wstatus = strtoupper((string)($charge['status'] ?? ''));
-    $wvalue = isset($charge['value']) ? (int)$charge['value'] : null;
-    }
+    $a = strtoupper((string)($d['status'] ?? ''));
+    $wstatus = $a === 'PAID' ? 'COMPLETED' : (in_array($a, ['EXPIRED', 'CANCELLED'], true) ? 'EXPIRED' : 'PENDING');
+    $wvalue = null;   // o valor já foi fixado pelo servidor na hora de criar o Pix
 
     return order_locked($id, function ($o) use ($wstatus, $wvalue) {
         $o['checked_at'] = time();
         if (($o['status'] ?? '') === 'paid') return $o;
         if ($wstatus === 'COMPLETED') {
             if ($wvalue !== null && $wvalue !== (int)$o['value']) {
-                log_err('valor divergente no pedido ' . $o['id'] . ': esperado ' . $o['value'] . ', Woovi ' . $wvalue);
+                log_err('valor divergente no pedido ' . $o['id'] . ': esperado ' . $o['value'] . ', AbacatePay ' . $wvalue);
                 $o['status'] = 'review';
                 return $o;
             }

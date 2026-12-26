@@ -28,46 +28,30 @@ No `index.html`, dentro do `<head>`, há dois blocos comentados. Cole o ID do Pi
 
 ---
 
-## Pagamento com Pix dentro da página (Woovi)
+## Pagamento com Pix dentro da página (AbacatePay)
 
 Ao clicar em "Escolher meu plano", o popup abre **direto no QR Code e no Pix copia e cola**, sem pedir nenhum dado.
-Quando o pagamento cai, a tela confirma sozinha e libera os links do Google Drive. Depois de pago, a pessoa pode
-informar um e-mail (opcional) para receber os links também por e-mail.
-Se ela fechar o popup e abrir de novo, o mesmo Pix é retomado (não cria cobrança duplicada); se já tiver pago, os arquivos aparecem.
+Quando o pagamento cai, a tela confirma sozinha e libera os links do Google Drive.
+Se a pessoa fechar o popup e abrir de novo, o mesmo Pix é retomado (não cria cobrança duplicada); se já tiver pago, os arquivos aparecem.
 
-**Como funciona:** o navegador chama os arquivos PHP da pasta `api/`, que falam com a Woovi. A chave da Woovi (AppID),
-os preços e os links do Drive ficam num arquivo **fora** do `public_html`, nunca no site nem no GitHub.
-O pagamento só é aceito depois que o servidor pergunta diretamente à Woovi, e a entrega por e-mail acontece uma única vez.
+**Como funciona:** o navegador chama os arquivos PHP da pasta `api/`, que falam com a AbacatePay. O pagamento só é aceito
+depois que o servidor pergunta diretamente à AbacatePay, e o preço é definido no servidor (`api/config.php`).
 
-### Instalação (uma vez só)
+### Configuração
 
-1. **Woovi:** no painel, em *API/Plugins*, crie uma API e copie o **AppID**.
-2. **E-mail:** no hPanel, em *E-mails*, crie uma caixa (ex.: `contato@seudominio.com`). Ela envia os arquivos ao cliente.
-3. **Servidor (SSH):**
-   ```
-   cd ~/domains/SEU-DOMINIO
-   mkdir -p private
-   cp public_html/api/woovi.config.example.php private/woovi.php
-   chmod 600 private/woovi.php
-   nano private/woovi.php
-   ```
-   Preencha: `app_id`, `webhook_token` (gere um com `openssl rand -hex 24`), os links do Drive de cada plano e os dados do e-mail.
-   Os preços ficam em **centavos** (R$ 9,90 = `990`). Se mudar o valor, mude também em `js/config.js`.
-4. **Verifique a instalação:** abra `https://SEU-DOMINIO/api/health.php?k=SEU_TOKEN`. Todos os itens devem estar `ok`.
-5. **Webhook na Woovi:** em *API/Plugins > Webhooks*, cadastre a URL `https://SEU-DOMINIO/api/webhook.php?k=SEU_TOKEN`
-   para o evento de cobrança paga (`OPENPIX:CHARGE_COMPLETED`).
-6. **Teste:** deixe um plano com `1` ou `100` centavos no `woovi.php`, faça uma compra de verdade com o seu Pix,
-   confira o popup, o e-mail e o link do Drive. Depois volte ao preço normal.
+1. Abra `api/config.php`: já está com a chave de **teste**. Cole os links do Drive de cada plano (`files`).
+2. Confira a instalação em `https://SEU-DOMINIO/api/health.php?k=CODIGO` (o código está em `webhook_token` no `config.php`).
+   Deve aparecer `abacatepay: chave aceita`.
+3. Faça um teste: clique num plano e veja o QR Code. No ambiente de teste, simule o pagamento chamando
+   `POST /v1/pixQrCode/simulate-payment?id=ID_DO_PIX` (pelo painel ou pela API da AbacatePay).
 
-### Usar a AbacatePay no lugar da Woovi
+### Antes de vender de verdade
 
-No `private/woovi.php`, troque para `'gateway' => 'abacatepay'` e adicione `'abacatepay_key' => 'SUA_CHAVE'` (chave de teste ou de produção).
-O resto (preços, links do Drive) é igual. A confirmação do pagamento é feita consultando a AbacatePay enquanto o popup está aberto.
+- Troque a chave de teste pela de produção e mova o arquivo para **fora do site**: `~/domains/SEU-DOMINIO/private/config.php`
+  (se esse arquivo existir, ele é usado no lugar do `api/config.php`). Apague a chave de teste na AbacatePay.
+- Preços em **centavos** (R$ 9,90 = `990`). Se mudar, mude também em `js/config.js`.
 
 ### Ajustes
 
-- Desligar o popup e voltar ao checkout externo: `pix.enabled: false` em `js/config.js`.
-- Esconder a opção "Prefere pagar com cartão?": `pix.cardFallback: false`.
-- Pedidos ficam em `~/domains/SEU-DOMINIO/private/orders/` (um arquivo por pedido, com plano, valor, UTMs e o e-mail, se a pessoa informar).
-  Erros ficam em `private/orders/errors.log`.
-- Mudou o `woovi.php`? Vale na hora, sem precisar reiniciar nada.
+- Desligar o popup e voltar a um checkout externo: `pix.enabled: false` em `js/config.js` e preencher `checkoutUrl` dos planos.
+- Pedidos ficam em `~/domains/SEU-DOMINIO/private/orders/`. Erros ficam em `private/orders/errors.log`.

@@ -1,5 +1,5 @@
 /* =====================================================================
-   POPUP DE PAGAMENTO COM PIX (Woovi) — abre direto no QR Code, sem formulário
+   POPUP DE PAGAMENTO COM PIX (AbacatePay) — abre direto no QR Code, sem formulário
    Chamado pelo js/main.js: LPPix.open("basic" | "complete", { cardUrl })
    O backend (pasta /api) cria a cobrança e confirma o pagamento.
    ===================================================================== */

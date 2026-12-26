@@ -1,5 +1,5 @@
 <?php
-/* Consulta se o Pix foi pago. Só quando a Woovi confirma é que os links dos arquivos são devolvidos. */
+/* Consulta se o Pix foi pago. Só quando a AbacatePay confirma é que os links dos arquivos são devolvidos. */
 define('LP_API', 1);
 require __DIR__ . '/_lib.php';
 

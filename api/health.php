@@ -27,13 +27,8 @@ foreach ($c['plans'] as $k => $p) {
 $r['links_dos_arquivos'] = ['ok' => !$bad, 'info' => $bad ? implode(', ', $bad) : 'preenchidos'];
 
 if (function_exists('curl_init')) {
-    if (($c['gateway'] ?? 'woovi') === 'abacatepay') {
-        list($st) = abacate('GET', '/pixQrCode/check?id=verificacao-de-instalacao');
-        $r['abacatepay'] = ['ok' => !in_array($st, [0, 401, 403], true), 'info' => $st === 401 || $st === 403 ? 'chave recusada pela AbacatePay' : ($st === 0 ? 'sem conexão com a AbacatePay' : 'chave aceita (http ' . $st . ')')];
-    } else {
-    list($st) = woovi('GET', '/charge/verificacao-de-instalacao');
-    $r['woovi'] = ['ok' => in_array($st, [200, 404], true), 'info' => $st === 401 || $st === 403 ? 'AppID recusado pela Woovi' : ($st === 0 ? 'sem conexão com a Woovi' : 'chave aceita'), 'ambiente' => strpos($c['api_base'], 'sandbox') !== false ? 'TESTES (sandbox)' : 'PRODUÇÃO'];
-    }
+    list($st) = abacate('GET', '/pixQrCode/check?id=verificacao-de-instalacao');
+    $r['abacatepay'] = ['ok' => !in_array($st, [0, 401, 403], true), 'info' => $st === 401 || $st === 403 ? 'chave recusada pela AbacatePay' : ($st === 0 ? 'sem conexão com a AbacatePay' : 'chave aceita (http ' . $st . ')')];
 }
 
 $m = $c['mail'] ?? [];
