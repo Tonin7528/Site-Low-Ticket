@@ -27,8 +27,12 @@ foreach ($c['plans'] as $k => $p) {
 $r['links_dos_arquivos'] = ['ok' => !$bad, 'info' => $bad ? implode(', ', $bad) : 'preenchidos'];
 
 if (function_exists('curl_init')) {
-    list($st) = abacate('GET', '/pixQrCode/check?id=verificacao-de-instalacao');
-    $r['abacatepay'] = ['ok' => !in_array($st, [0, 401, 403], true), 'info' => $st === 401 || $st === 403 ? 'chave recusada pela AbacatePay' : ($st === 0 ? 'sem conexão com a AbacatePay' : 'chave aceita (http ' . $st . ')')];
+    list($st, $res) = abacate('GET', '/pixQrCode/check?id=verificacao-de-instalacao');
+    $msg = is_array($res) && !empty($res['error']) ? ' - ' . (is_string($res['error']) ? $res['error'] : json_encode($res['error'], JSON_UNESCAPED_UNICODE)) : '';
+    $k = (string)$c['abacatepay_key'];
+    $r['abacatepay'] = ['ok' => !in_array($st, [0, 401, 403], true),
+        'info' => ($st === 0 ? 'sem conexão com a AbacatePay' : ($st === 401 || $st === 403 ? 'chave recusada' : 'chave aceita')) . ' (http ' . $st . ')' . $msg,
+        'formato_da_chave' => preg_match('/^abc_(dev|live|prod)_/', $k) ? 'padrão abc_dev_/abc_live_' : 'começa com "' . substr($k, 0, 4) . '" (diferente do padrão abc_dev_)'];
 }
 
 $m = $c['mail'] ?? [];
