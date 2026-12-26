@@ -1,6 +1,6 @@
 <?php
 /*
- * CONFIGURAÇÃO DO PIX (AbacatePay) — PRODUÇÃO (valores reduzidos para teste)
+ * CONFIGURAÇÃO DO PIX (AbacatePay) — PRODUÇÃO
  *
  * ATENÇÃO: chave de PRODUÇÃO, cobra dinheiro de verdade. Antigamente era de teste (dev). Antes de vender de verdade:
  *  1) troque por uma chave de produção;
@@ -23,14 +23,14 @@ return [
     'plans' => [
         'basic' => [
             'name'  => 'Plano Básico',
-            'value' => 190,    // TESTE (preço da página: 9,90) - volte para 990
+            'value' => 990,
             'files' => [
                 ['title' => 'Baixar meus arquivos', 'url' => 'https://drive.google.com/COLE-O-LINK-DO-PLANO-BASICO'],
             ],
         ],
         'complete' => [
             'name'  => 'Plano Completo',
-            'value' => 290,    // TESTE (preço da página: 19,90) - volte para 1990
+            'value' => 1990,
             'files' => [
                 ['title' => 'Baixar meus arquivos', 'url' => 'https://drive.google.com/COLE-O-LINK-DO-PLANO-COMPLETO'],
                 // Pode ter mais de um botão, por exemplo para os bônus:
