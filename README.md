@@ -52,7 +52,7 @@ O pagamento só é aceito depois que o servidor pergunta diretamente à Woovi, e
    nano private/woovi.php
    ```
    Preencha: `app_id`, `webhook_token` (gere um com `openssl rand -hex 24`), os links do Drive de cada plano e os dados do e-mail.
-   Os preços ficam em **centavos** (R$ 19,90 = `1990`). Se mudar o valor, mude também em `js/config.js`.
+   Os preços ficam em **centavos** (R$ 9,90 = `990`). Se mudar o valor, mude também em `js/config.js`.
 4. **Verifique a instalação:** abra `https://SEU-DOMINIO/api/health.php?k=SEU_TOKEN`. Todos os itens devem estar `ok`.
 5. **Webhook na Woovi:** em *API/Plugins > Webhooks*, cadastre a URL `https://SEU-DOMINIO/api/webhook.php?k=SEU_TOKEN`
    para o evento de cobrança paga (`OPENPIX:CHARGE_COMPLETED`).

@@ -23,19 +23,19 @@ return [
     // Validade do Pix em segundos (opcional). Deixe null para usar o padrão da Woovi.
     'expires_in' => null,
 
-    // Preços em CENTAVOS (R$ 19,90 = 1990) e links dos arquivos de cada plano.
+    // Preços em CENTAVOS (R$ 9,90 = 990) e links dos arquivos de cada plano.
     // Se mudar o preço, mude também em js/config.js (o que aparece na página).
     'plans' => [
         'basic' => [
             'name'  => 'Plano Básico',
-            'value' => 1990,
+            'value' => 990,
             'files' => [
                 ['title' => 'Baixar meus arquivos', 'url' => 'https://drive.google.com/COLE-O-LINK-DO-PLANO-BASICO'],
             ],
         ],
         'complete' => [
             'name'  => 'Plano Completo',
-            'value' => 2790,
+            'value' => 1990,
             'files' => [
                 ['title' => 'Baixar meus arquivos', 'url' => 'https://drive.google.com/COLE-O-LINK-DO-PLANO-COMPLETO'],
                 // Pode ter mais de um botão, por exemplo para os bônus:

@@ -95,9 +95,7 @@ a { color: inherit; }
 /* ---------- HERO ---------- */
 .hero {
   padding: 28px 0 40px;
-  background:
-    radial-gradient(120% 60% at 50% 0%, var(--bg-soft) 0%, rgba(255,255,255,0) 70%),
-    #fff;
+  background: var(--bg-soft);
 }
 .hero__inner { display: grid; gap: 22px; }
 .hero__eyebrow {
@@ -108,8 +106,10 @@ a { color: inherit; }
 .hero h1 { font-size: 30px; line-height: 1.12; font-weight: 800; letter-spacing: -.03em; text-align: center; }
 .hero h1 mark { background: none; color: var(--primary); }
 .hero__sub { text-align: center; color: var(--muted); font-size: 17px; }
-.hero__img img { width: 100%; height: auto; filter: drop-shadow(0 14px 22px rgba(63, 39, 168, .18)); }
+.hero__img { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 14px; }
+.hero__img img { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 16px rgba(63, 39, 168, .14)); }
 .hero__cta { display: grid; gap: 14px; }
+.hero .trust li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
 
 .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; list-style: none; margin: 0; padding: 0; }
 .trust li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }

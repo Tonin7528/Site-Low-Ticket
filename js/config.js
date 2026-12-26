@@ -140,7 +140,7 @@ window.LP_CONFIG = {
       tagline: "Somente o produto principal",
       image: "img/plano-basico.jpg",        // imagem do produto acima do preço ("" para ocultar)
       imageAlt: "Exemplos do produto principal",
-      price: "19,90",                       // << ALTERE (preço menor)
+      price: "9,90",                        // << ALTERE (preço menor)
       currency: "R$",
       oldPrice: "67,90",                         // opcional: preço "de" riscado (ex.: "97,00")
       priceNote: "pagamento único",
@@ -159,7 +159,7 @@ window.LP_CONFIG = {
       ribbon: "MAIS VENDIDO",
       image: "img/produtos.webp",           // imagem do produto acima do preço ("" para ocultar)
       imageAlt: "Produto principal e os 3 bônus",
-      price: "27,90",                       // << ALTERE (preço maior)
+      price: "19,90",                       // << ALTERE (preço maior)
       currency: "R$",
       oldPrice: "97,00",                         // opcional
       priceNote: "pagamento único",
