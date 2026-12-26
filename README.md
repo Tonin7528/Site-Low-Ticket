@@ -59,6 +59,11 @@ O pagamento só é aceito depois que o servidor pergunta diretamente à Woovi, e
 6. **Teste:** deixe um plano com `1` ou `100` centavos no `woovi.php`, faça uma compra de verdade com o seu Pix,
    confira o popup, o e-mail e o link do Drive. Depois volte ao preço normal.
 
+### Usar a AbacatePay no lugar da Woovi
+
+No `private/woovi.php`, troque para `'gateway' => 'abacatepay'` e adicione `'abacatepay_key' => 'SUA_CHAVE'` (chave de teste ou de produção).
+O resto (preços, links do Drive) é igual. A confirmação do pagamento é feita consultando a AbacatePay enquanto o popup está aberto.
+
 ### Ajustes
 
 - Desligar o popup e voltar ao checkout externo: `pix.enabled: false` em `js/config.js`.

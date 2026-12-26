@@ -15,6 +15,12 @@ return [
     'app_id' => 'COLE_AQUI_O_APPID',
 
     // Produção: https://api.woovi.com/api/v1   |   Testes (sandbox): https://api.woovi-sandbox.com/api/v1
+    // Qual serviço gera o Pix: 'woovi' ou 'abacatepay'.
+    'gateway' => 'woovi',
+
+    // --- AbacatePay (use quando gateway = 'abacatepay'; a chave de teste e a de produção são diferentes) ---
+    // 'abacatepay_key' => 'COLE-A-CHAVE-AQUI',
+
     'api_base' => 'https://api.woovi-sandbox.com/api/v1',
 
     // Texto qualquer, longo e aleatório. Vai no final da URL do webhook (?k=...).
