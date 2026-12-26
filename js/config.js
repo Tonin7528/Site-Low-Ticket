@@ -51,7 +51,7 @@ window.LP_CONFIG = {
   pix: {
     enabled: true,        // false = os botões voltam a abrir o checkout externo (checkoutUrl)
     endpoint: "api/",     // pasta do backend
-    cardFallback: true    // mostra "Prefere pagar com cartão?" no popup, levando ao checkoutUrl do plano
+    cardFallback: false   // mostra "Prefere pagar com cartão?" no popup, levando ao checkoutUrl do plano
   },
 
   tracking: {

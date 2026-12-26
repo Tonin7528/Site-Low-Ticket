@@ -225,12 +225,15 @@
     if (el && el.id === "plano-completo" && el.previousElementSibling && el.offsetTop === el.previousElementSibling.offsetTop) el = $("#planos");
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
-      // Imagens carregando no caminho podem deslocar o destino: confere e corrige
-      var tries = 0, fix = setInterval(function () {
-        tries++;
-        if (tries > 4) return clearInterval(fix);
-        if (Math.abs(el.getBoundingClientRect().top) > 60) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 900);
+      // Imagens carregando no caminho podem deslocar o destino: confere e corrige UMA vez,
+      // e só se a pessoa não mexeu na tela (qualquer toque, roda do mouse ou tecla cancela a correção).
+      var touched = false;
+      function cancel() { touched = true; }
+      ["wheel", "touchstart", "touchmove", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, cancel, { once: true, passive: true }); });
+      setTimeout(function () {
+        if (!touched && Math.abs(el.getBoundingClientRect().top) > 60) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        ["wheel", "touchstart", "touchmove", "keydown", "mousedown"].forEach(function (ev) { window.removeEventListener(ev, cancel); });
+      }, 1100);
     }
   });
 
