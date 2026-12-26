@@ -90,23 +90,23 @@ window.LP_CONFIG = {
     subtitle: "Uma prévia dos materiais que fazem parte do produto.",
     /* Imagens verticais (proporção sugerida 5:7). Pode ter quantas quiser. */
     images: [
-      { src: "img/conteudo-01.jpg", alt: "Bloquinho Como Noé" },
-      { src: "img/conteudo-02.jpg", alt: "Modelo ursinho, folha de montagem" },
-      { src: "img/conteudo-03.jpg", alt: "Modelo coelhinho, folha de montagem" },
-      { src: "img/conteudo-04.jpg", alt: "Bloquinho Como Daniel" },
-      { src: "img/conteudo-05.jpg", alt: "Modelo capivara, folha de montagem" },
-      { src: "img/conteudo-06.jpg", alt: "Folha de montagem Como Joquebede" },
-      { src: "img/conteudo-07.jpg", alt: "Bloquinho Como Maria" },
-      { src: "img/conteudo-08.jpg", alt: "Miolo Meu planejamento, ursinho" },
-      { src: "img/conteudo-09.jpg", alt: "Miolo Anotações, coelhinho" },
-      { src: "img/conteudo-10.jpg", alt: "Folha de montagem Como Ester" },
-      { src: "img/conteudo-11.jpg", alt: "Bloquinho Como Ana" },
-      { src: "img/conteudo-12.jpg", alt: "Miolo Meu planejamento, capivara" },
-      { src: "img/conteudo-13.jpg", alt: "Miolo Anotações com pauta" },
-      { src: "img/conteudo-14.jpg", alt: "Miolo liso, ursinho" },
-      { src: "img/conteudo-15.jpg", alt: "Miolo liso, coelhinho" },
-      { src: "img/conteudo-16.jpg", alt: "Miolo Importante e Para lembrar" },
-      { src: "img/conteudo-17.jpg", alt: "Miolo liso, capivara" }
+      { src: "img/conteudo-01.webp", alt: "Bloquinho Como Noé" },
+      { src: "img/conteudo-02.webp", alt: "Modelo ursinho, folha de montagem" },
+      { src: "img/conteudo-03.webp", alt: "Modelo coelhinho, folha de montagem" },
+      { src: "img/conteudo-04.webp", alt: "Bloquinho Como Daniel" },
+      { src: "img/conteudo-05.webp", alt: "Modelo capivara, folha de montagem" },
+      { src: "img/conteudo-06.webp", alt: "Folha de montagem Como Joquebede" },
+      { src: "img/conteudo-07.webp", alt: "Bloquinho Como Maria" },
+      { src: "img/conteudo-08.webp", alt: "Miolo Meu planejamento, ursinho" },
+      { src: "img/conteudo-09.webp", alt: "Miolo Anotações, coelhinho" },
+      { src: "img/conteudo-10.webp", alt: "Folha de montagem Como Ester" },
+      { src: "img/conteudo-11.webp", alt: "Bloquinho Como Ana" },
+      { src: "img/conteudo-12.webp", alt: "Miolo Meu planejamento, capivara" },
+      { src: "img/conteudo-13.webp", alt: "Miolo Anotações com pauta" },
+      { src: "img/conteudo-14.webp", alt: "Miolo liso, ursinho" },
+      { src: "img/conteudo-15.webp", alt: "Miolo liso, coelhinho" },
+      { src: "img/conteudo-16.webp", alt: "Miolo Importante e Para lembrar" },
+      { src: "img/conteudo-17.webp", alt: "Miolo liso, capivara" }
     ],
     autoplaySpeed: 0.9,  // velocidade do movimento automático (0 desliga). 0.5 = lento, 1.5 = rápido
     respectReducedMotion: false  // true = não anda sozinho quando o aparelho está com "reduzir animações"
@@ -124,9 +124,9 @@ window.LP_CONFIG = {
       { icon: "list",  text: "INCLUI PASSO A PASSO DA MONTAGEM" }
     ],
     items: [
-      { image: "img/bonus-1.jpg", title: "Livro de Orações Infantil",  text: "Arquivo digital: você recebe a versão do menino e a versão da menina.", value: "" },
-      { image: "img/bonus-2.jpg", title: "Mini Bíblia Chaveiro",  text: "Frases e Salmos da Bíblia. Arquivo digital.", value: "" },
-      { image: "img/bonus-3.jpg", title: "Planner Semanal Capivara - 2027",  text: "Arquivo digital para organizar sua semana, com calendário 2027 e feriados.", value: "" }
+      { image: "img/bonus-1.webp", title: "Livro de Orações Infantil",  text: "Arquivo digital: você recebe a versão do menino e a versão da menina.", value: "" },
+      { image: "img/bonus-2.webp", title: "Mini Bíblia Chaveiro",  text: "Frases e Salmos da Bíblia. Arquivo digital.", value: "" },
+      { image: "img/bonus-3.webp", title: "Planner Semanal Capivara - 2027",  text: "Arquivo digital para organizar sua semana, com calendário 2027 e feriados.", value: "" }
       /* "value": valor percebido de cada bônus (ex.: "R$ 27,00"). Deixe "" para não exibir. */
     ]
   },
@@ -138,7 +138,7 @@ window.LP_CONFIG = {
     basic: {
       name: "Plano Básico",
       tagline: "Somente o produto principal",
-      image: "img/plano-basico.jpg",        // imagem do produto acima do preço ("" para ocultar)
+      image: "img/plano-basico.webp",        // imagem do produto acima do preço ("" para ocultar)
       imageAlt: "Exemplos do produto principal",
       price: "9,90",                        // << ALTERE (preço menor)
       currency: "R$",
@@ -188,10 +188,10 @@ window.LP_CONFIG = {
     demoLabel: "Exemplo ilustrativo — substitua por avaliação real",
     /* "productPhoto": foto enviada pelo cliente mostrando o produto (deixe "" para não exibir). */
     items: [
-      { photo: "img/cliente-1.jpg", productPhoto: "img/avaliacao-1.jpg", name: "Jéssica Martins", stars: 5, text: "Um kit maravilhoso! Amei cada detalhe. Perfeito para organizar minhas anotações e fortalecer meus momentos com Deus. ❤️" },
-      { photo: "img/cliente-2.jpg", productPhoto: "img/avaliacao-2.jpg", name: "Angélica Silva", stars: 5, text: "Que gracinha! 😍 Amei meu bloquinho, é lindo, delicado e muito caprichado. Já virou meu companheiro de anotações e momentos especiais!" },
-      { photo: "img/cliente-3.jpg", productPhoto: "img/avaliacao-3.jpg", name: "Maria Eduarda", stars: 5, text: "Tudo muito lindo e delicado. A impressão ficou perfeita e é muito fácil de montar. Amei o resultado" },
-      { photo: "img/cliente-4.jpg", productPhoto: "img/avaliacao-4.jpg", name: "Mirela Vieira", stars: 5, text: "Simplesmente amei! ❤️ Os materiais são lindos, muito bem feitos e chegaram exatamente como eu esperava. Tudo pensado nos mínimos detalhes. Com certeza vou comprar novamente. Super recomendo!" }
+      { photo: "img/cliente-1.webp", productPhoto: "img/avaliacao-1.webp", name: "Jéssica Martins", stars: 5, text: "Um kit maravilhoso! Amei cada detalhe. Perfeito para organizar minhas anotações e fortalecer meus momentos com Deus. ❤️" },
+      { photo: "img/cliente-2.webp", productPhoto: "img/avaliacao-2.webp", name: "Angélica Silva", stars: 5, text: "Que gracinha! 😍 Amei meu bloquinho, é lindo, delicado e muito caprichado. Já virou meu companheiro de anotações e momentos especiais!" },
+      { photo: "img/cliente-3.webp", productPhoto: "img/avaliacao-3.webp", name: "Maria Eduarda", stars: 5, text: "Tudo muito lindo e delicado. A impressão ficou perfeita e é muito fácil de montar. Amei o resultado" },
+      { photo: "img/cliente-4.webp", productPhoto: "img/avaliacao-4.webp", name: "Mirela Vieira", stars: 5, text: "Simplesmente amei! ❤️ Os materiais são lindos, muito bem feitos e chegaram exatamente como eu esperava. Tudo pensado nos mínimos detalhes. Com certeza vou comprar novamente. Super recomendo!" }
     ]
   },
 

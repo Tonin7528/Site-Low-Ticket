@@ -78,7 +78,7 @@
     '<div class="container hero__inner">' +
       "<h1>" + h.title + "</h1>" +
       (h.subtitle ? '<p class="hero__sub">' + h.subtitle + "</p>" : "") +
-      '<div class="hero__img"><img src="' + h.image + '" alt="' + h.imageAlt + '" width="1100" height="863" fetchpriority="high"></div>' +
+      '<div class="hero__img"><img src="' + h.image + '" alt="' + h.imageAlt + '" width="900" height="709" fetchpriority="high"></div>' +
       '<div class="hero__cta">' +
         '<a class="btn btn--pulse" href="#plano-completo" data-scroll>' + h.buttonText + "</a>" +
         '<ul class="trust">' + h.trust.map(function (t) { return "<li>" + icon(t.icon) + t.text + "</li>"; }).join("") + "</ul>" +
@@ -87,7 +87,9 @@
 
   // 2. CONTEÚDO (carrossel)
   var ct = C.content;
-  function cimg(src, alt) { return '<img src="' + src + '" alt="' + (alt || "") + '" decoding="async" draggable="false">'; }
+  // As imagens do carrossel só começam a baixar perto de aparecer na tela (ou logo depois da página carregar),
+  // para não competir com o topo do site. O src fica em data-src até lá.
+  function cimg(src, alt) { return '<img data-src="' + src + '" alt="' + (alt || "") + '" width="480" height="672" decoding="async" fetchpriority="low" draggable="false">'; }
   function carouselItem(i, hidden) { return '<div class="carousel__item"' + (hidden ? ' aria-hidden="true"' : "") + ">" + cimg(i.src, hidden ? "" : i.alt) + "</div>"; }
   // Duas faixas que andam sozinhas, sem parar: a de cima vai para a esquerda e a de baixo para a direita.
   // A de baixo usa as mesmas artes em outra ordem, para não ficarem lado a lado iguais.
@@ -275,6 +277,25 @@
   });
 
   // Carrossel: duas faixas em movimento contínuo (uma para cada lado). Não param ao tocar, clicar ou rolar a página.
+  (function loadCarouselImages() {
+    var box = document.querySelector("#conteudo .carousel"), done = false;
+    if (!box) return;
+    function go() {
+      if (done) return; done = true;
+      var seen = {};
+      box.querySelectorAll("img[data-src]").forEach(function (im) {
+        var s = im.getAttribute("data-src");
+        im.src = s; im.removeAttribute("data-src");
+        if (im.decode) im.decode().catch(function () {});
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { ob.disconnect(); go(); } }, { rootMargin: "300px 0px" }).observe(box);
+    } else { go(); }
+    // Mesmo sem rolar: carrega quando o navegador estiver ocioso depois que o topo terminou
+    window.addEventListener("load", function () { setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(go, { timeout: 2000 }); }, 2500); });
+  })();
+
   (function carousel() {
     var rows = [].slice.call(document.querySelectorAll(".marquee"));
     var speed = Number(C.content.autoplaySpeed) || 0;
@@ -300,7 +321,6 @@
     window.addEventListener("resize", measure);
     window.addEventListener("load", function () {
       measure();
-      document.querySelectorAll(".marquee img").forEach(function (im) { if (im.decode) im.decode().then(measure).catch(function () {}); });
     });
     start();
   })();
