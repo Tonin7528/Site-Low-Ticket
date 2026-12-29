@@ -85,6 +85,15 @@
       "</div>" +
     "</div>";
 
+  // 1b. FALA A VERDADE + A BOA NOTÍCIA
+  var tr = C.truth;
+  $("#verdade").innerHTML =
+    '<div class="container">' + head(tr.title, tr.intro) +
+    '<ul class="truth">' + tr.items.map(function (t) { return '<li class="reveal"><span class="truth__x" aria-hidden="true">✕</span><span>“' + t + '”</span></li>'; }).join("") + "</ul>" +
+    '<p class="truth__closing reveal">' + tr.closing + "</p></div>";
+  $("#boanoticia").innerHTML =
+    '<div class="container reveal"><h2>' + tr.goodNewsTitle + "</h2><p>" + tr.goodNewsText + "</p></div>";
+
   // 2. CONTEÚDO (carrossel)
   var ct = C.content;
   // As imagens do carrossel só começam a baixar perto de aparecer na tela (ou logo depois da página carregar),
@@ -101,10 +110,27 @@
       list.map(function (i) { return carouselItem(i, true); }).join("") + "</div></div>";
   }
   $("#conteudo").innerHTML =
-    '<div class="container">' + head(ct.title, ct.subtitle) + "</div>" +
+    '<div class="container"><div class="pack reveal"><h2>' + tr.packTitle + "</h2><p>" + tr.packText + "</p></div>" + head(ct.title, ct.subtitle) + "</div>" +
     '<div class="carousel reveal" role="group" aria-roledescription="carrossel" aria-label="' + ct.title + '">' +
       marquee(imgsA, 1) + marquee(imgsB, -1) +
-    "</div>";
+    "</div>" +
+    (ct.checklist && ct.checklist.length ? '<div class="container"><ul class="checks reveal">' + ct.checklist.map(function (x) { return "<li>" + icon("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul></div>" : "");
+
+
+  // 2b. PASSOS, O QUE MUDA, PARA QUEM É
+  var st = C.steps, bn = C.benefits, fy = C.forYou;
+  $("#passos").innerHTML =
+    '<div class="container">' + head(st.title, "") + '<p class="steps__badge reveal">' + st.badge + "</p>" +
+    '<ol class="steps">' + st.items.map(function (s, i) {
+      return '<li class="step reveal"><span class="step__n">Passo ' + (i + 1) + "</span><h3>" + s.title + "</h3><p>" + s.text + "</p></li>";
+    }).join("") + "</ol></div>";
+  $("#beneficios").innerHTML =
+    '<div class="container"><div class="section__head reveal"><h2>' + bn.title + "</h2></div>" +
+    '<ul class="benefits">' + bn.items.map(function (x) { return '<li class="reveal">' + icon("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul></div>";
+  $("#paraquem").innerHTML =
+    '<div class="container">' + head(fy.title, "") +
+    '<ul class="checks reveal">' + fy.items.map(function (x) { return "<li>" + icon("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul>" +
+    '<p class="truth__closing reveal">' + fy.closing + "</p></div>";
 
   // 3. BÔNUS
   var b = C.bonuses;
@@ -150,7 +176,7 @@
         (cp.image ? '<img class="plan__img" src="' + cp.image + '" alt="' + (cp.imageAlt || "") + '" decoding="async">' : "") +
         priceBlock(cp) +
         '<div class="plan__count"><strong>' + icon("gift") + " " + cp.materialsCount + "</strong>" +
-          (cp.bonusesValue ? "<span>Bônus: " + cp.bonusesValue + " grátis</span>" : "<span>produto + 3 bônus</span>") + "</div>" +
+          (cp.bonusesValue ? "<span>Bônus: " + cp.bonusesValue + " grátis</span>" : "<span>adesivos + capas</span>") + "</div>" +
         featureList(cp.features) + buyBtn("complete", cp.buttonText, "btn--pulse") +
       "</article>" +
     "</div>" +
@@ -207,6 +233,11 @@
     "<p style=\"margin-top:10px\">" + C.brand.footerText + "</p>";
 
   // Barra fixa
+  // Seções sem conteúdo (bônus e avaliações vazios) somem da página
+  [["bonus", C.bonuses.items], ["avaliacoes", C.testimonials.items]].forEach(function (x) {
+    if (!x[1] || !x[1].length) { var el = $("#" + x[0]); if (el) el.remove(); }
+  });
+
   var sb = C.stickyBar, sticky = $("#sticky");
   if (sb && sb.enabled) {
     var sp = C.plans[sb.plan];

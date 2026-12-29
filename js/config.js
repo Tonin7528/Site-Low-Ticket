@@ -15,8 +15,8 @@ window.LP_CONFIG = {
 
   /* ---------- SEO / Compartilhamento ---------- */
   seo: {
-    title: "Bloquinhos Dobráveis Cristãos | +100 artes diferentes",
-    description: "Mais de 100 artes de bloquinhos dobráveis cristãos com versículos e histórias bíblicas, em arquivo digital para imprimir e montar. Acesso imediato.",
+    title: "Adesivos Personalizados para Capa de Caderno | Editáveis no Canva",
+    description: "Adesivos e capas de caderno personalizados com o nome que você quiser. Modelos prontos, editáveis no Canva e prontos para imprimir. Acesso imediato.",
     siteUrl: "https://www.seudominio.com.br/",       // URL final da página
     ogImage: "img/og.jpg"                    // use .jpg/.png (1200x630) para redes sociais
   },
@@ -72,44 +72,104 @@ window.LP_CONFIG = {
 
   /* ---------- SEÇÃO 1 — HERO ---------- */
   hero: {
-    title: "Bloquinhos Dobráveis Cristãos <mark>+ de 100 artes diferentes</mark>",
+    title: "Adesivos personalizados para <mark>capa de caderno</mark> e muito mais, com o nome que você quiser",
     subtitle: "",   // vazio = sem subtítulo abaixo do título
     image: "img/produtos.webp",
     imageAlt: "Todos os materiais que você vai receber",
-    buttonText: "QUERO ACESSAR AGORA",
+    buttonText: "QUERO MEUS ADESIVOS",
     trust: [
-      { icon: "bolt",   text: "Acesso imediato" },
-      { icon: "lock",   text: "Pagamento seguro" },
-      { icon: "cloud",  text: "Produto 100% digital" }
+      { icon: "check",  text: "Editável no Canva" },
+      { icon: "print",  text: "Pronto para imprimir" },
+      { icon: "bolt",   text: "Sem precisar saber design" }
     ]
+  },
+
+  /* ---------- "FALA A VERDADE" + "A BOA NOTÍCIA" ---------- */
+  truth: {
+    title: "Fala a verdade...",
+    intro: "Você quer cadernos e materiais com o nome e a cara de quem usa, mas sempre trava na hora de começar.",
+    items: [
+      "Não sei por onde começar",
+      "Não tenho tempo de criar arte por arte",
+      "Só de pensar em criar do zero, eu já travo",
+      "Tenho medo de não ficar com acabamento bonito"
+    ],
+    closing: "E enquanto você adia, o caderno continua igual a todos os outros.",
+    goodNewsTitle: "A boa notícia?",
+    goodNewsText: "Você não precisa criar <b>nada do zero!</b>",
+    packTitle: "Conheça o Pack de Adesivos Personalizados",
+    packText: "Tudo o que você precisa para personalizar capas de caderno, adesivos e materiais com rapidez, sem desenhar nada."
   },
 
   /* ---------- SEÇÃO 2 — O QUE VOCÊ VAI RECEBER ---------- */
   content: {
     title: "Veja o que você vai receber",
-    subtitle: "Uma prévia dos materiais que fazem parte do produto.",
+    subtitle: "Modelos prontos em vários temas e estilos. É só trocar o nome e imprimir.",
+    checklist: [
+      "Modelos em vários temas e estilos",
+      "Tamanhos para cada tipo de caderno e material",
+      "Troque nome, turma e matéria em poucos minutos",
+      "Editável no Canva",
+      "Arquivos prontos para imprimir"
+    ],
     /* Imagens verticais (proporção sugerida 5:7). Pode ter quantas quiser. */
     images: [
-      { src: "img/conteudo-01.webp", alt: "Bloquinho Como Noé" },
-      { src: "img/conteudo-02.webp", alt: "Modelo ursinho, folha de montagem" },
-      { src: "img/conteudo-03.webp", alt: "Modelo coelhinho, folha de montagem" },
-      { src: "img/conteudo-04.webp", alt: "Bloquinho Como Daniel" },
-      { src: "img/conteudo-05.webp", alt: "Modelo capivara, folha de montagem" },
-      { src: "img/conteudo-06.webp", alt: "Folha de montagem Como Joquebede" },
-      { src: "img/conteudo-07.webp", alt: "Bloquinho Como Maria" },
-      { src: "img/conteudo-08.webp", alt: "Miolo Meu planejamento, ursinho" },
-      { src: "img/conteudo-09.webp", alt: "Miolo Anotações, coelhinho" },
-      { src: "img/conteudo-10.webp", alt: "Folha de montagem Como Ester" },
-      { src: "img/conteudo-11.webp", alt: "Bloquinho Como Ana" },
-      { src: "img/conteudo-12.webp", alt: "Miolo Meu planejamento, capivara" },
-      { src: "img/conteudo-13.webp", alt: "Miolo Anotações com pauta" },
-      { src: "img/conteudo-14.webp", alt: "Miolo liso, ursinho" },
-      { src: "img/conteudo-15.webp", alt: "Miolo liso, coelhinho" },
-      { src: "img/conteudo-16.webp", alt: "Miolo Importante e Para lembrar" },
-      { src: "img/conteudo-17.webp", alt: "Miolo liso, capivara" }
+      { src: "img/conteudo-01.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-02.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-03.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-04.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-05.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-06.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-07.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-08.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-09.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-10.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-11.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-12.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-13.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-14.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-15.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-16.webp", alt: "Exemplo de modelo personalizado" },
+      { src: "img/conteudo-17.webp", alt: "Exemplo de modelo personalizado" }
     ],
     autoplaySpeed: 0.9,  // velocidade do movimento automático (0 desliga). 0.5 = lento, 1.5 = rápido
     respectReducedMotion: false  // true = não anda sozinho quando o aparelho está com "reduzir animações"
+  },
+
+  /* ---------- PASSO A PASSO ---------- */
+  steps: {
+    title: "Do modelo ao caderno pronto em 4 passos",
+    badge: "Tudo isso em poucos minutos",
+    items: [
+      { title: "Escolha o modelo", text: "Veja os temas e escolha o que combina com você ou com quem vai ganhar." },
+      { title: "Troque o nome", text: "Abra no Canva e troque nome, turma e matéria." },
+      { title: "Imprima o arquivo", text: "Imprima em casa ou na gráfica, em papel adesivo ou papel comum." },
+      { title: "Cole e aproveite", text: "Recorte, aplique no caderno ou no material e pronto." }
+    ]
+  },
+
+  /* ---------- O QUE MUDA ---------- */
+  benefits: {
+    title: "O que muda quando você já começa com tudo pronto?",
+    items: [
+      "Você economiza horas de criação",
+      "Já começa com um catálogo cheio de opções",
+      "Resultado com cara de profissional",
+      "Troca o nome em minutos, sem erro",
+      "Sobra tempo para o que importa: usar e presentear"
+    ]
+  },
+
+  /* ---------- PARA QUEM É ---------- */
+  forYou: {
+    title: "Esse pack é para você que:",
+    items: [
+      "Quer personalizar o caderno e o material dos filhos",
+      "Gosta de presentear com algo feito com carinho",
+      "Ama papelaria personalizada",
+      "Quer um resultado bonito sem precisar entender de design"
+    ],
+    closing: "Comece agora, sem criar uma única arte do zero."
   },
 
   /* ---------- SEÇÃO 3 — BÔNUS ---------- */
@@ -123,10 +183,8 @@ window.LP_CONFIG = {
       { icon: "print", text: "PRONTO PARA IMPRIMIR" },
       { icon: "list",  text: "INCLUI PASSO A PASSO DA MONTAGEM" }
     ],
+    /* Sem bônus por enquanto: a seção some sozinha quando a lista está vazia. */
     items: [
-      { image: "img/bonus-1.webp", title: "Livro de Orações Infantil",  text: "Arquivo digital: você recebe a versão do menino e a versão da menina.", value: "" },
-      { image: "img/bonus-2.webp", title: "Mini Bíblia Chaveiro",  text: "Frases e Salmos da Bíblia. Arquivo digital.", value: "" },
-      { image: "img/bonus-3.webp", title: "Planner Semanal Capivara - 2027",  text: "Arquivo digital para organizar sua semana, com calendário 2027 e feriados.", value: "" }
       /* "value": valor percebido de cada bônus (ex.: "R$ 27,00"). Deixe "" para não exibir. */
     ]
   },
@@ -137,9 +195,9 @@ window.LP_CONFIG = {
     subtitle: "Pagamento único. Acesso imediato após a confirmação.",
     basic: {
       name: "Plano Básico",
-      tagline: "Somente o produto principal",
+      tagline: "Adesivos personalizados",
       image: "img/plano-basico.webp",        // imagem do produto acima do preço ("" para ocultar)
-      imageAlt: "Exemplos do produto principal",
+      imageAlt: "Exemplos do pack",
       price: "9,90",                        // << ALTERE (preço menor)
       currency: "R$",
       oldPrice: "67,90",                         // opcional: preço "de" riscado (ex.: "97,00")
@@ -147,32 +205,33 @@ window.LP_CONFIG = {
       checkoutUrl: "https://pay.cakto.com.br/s24vmdn",                     // link do checkout do Plano Básico
       buttonText: "QUERO O PLANO BÁSICO",
       features: [
-        "Produto principal completo",
-        "Acesso imediato por e-mail",
-        "Acesso pelo celular e computador",
+        "Adesivos personalizados editáveis no Canva",
+        "Arquivos prontos para imprimir",
+        "Vários temas e tamanhos",
+        "Acesso imediato após o pagamento",
         "Garantia de 30 dias"
       ]
     },
     complete: {
       name: "Plano Completo",
-      tagline: "Produto principal + 3 bônus",
+      tagline: "Adesivos + capas de caderno",
       ribbon: "MAIS VENDIDO",
       image: "img/produtos.webp",           // imagem do produto acima do preço ("" para ocultar)
-      imageAlt: "Produto principal e os 3 bônus",
+      imageAlt: "Adesivos e capas de caderno personalizados",
       price: "19,90",                       // << ALTERE (preço maior)
       currency: "R$",
       oldPrice: "97,00",                         // opcional
       priceNote: "pagamento único",
       checkoutUrl: "https://pay.cakto.com.br/379jd96_1461715",                     // link do checkout do Plano Completo
       buttonText: "QUERO O PLANO COMPLETO",
-      materialsCount: "4 materiais",         // destaque da quantidade recebida
+      materialsCount: "2 materiais",         // destaque da quantidade recebida
       bonusesValue: "",                     // valor percebido dos bônus (ex.: "R$ 135,00"). "" oculta.
       features: [
-        "Produto principal completo",
-        "BÔNUS 1 — Livro de Orações Infantil (menino e menina) + passo a passo da montagem",
-        "BÔNUS 2 — Mini Bíblia Chaveiro + passo a passo da montagem",
-        "BÔNUS 3 — Planner Semanal Capivara - 2027 + passo a passo da montagem",
-        "Acesso imediato por e-mail",
+        "Adesivos personalizados editáveis no Canva",
+        "Capas de caderno personalizadas",
+        "Arquivos prontos para imprimir",
+        "Vários temas e tamanhos",
+        "Acesso imediato após o pagamento",
         "Garantia de 30 dias"
       ]
     }
@@ -187,12 +246,9 @@ window.LP_CONFIG = {
     demo: false,
     demoLabel: "Exemplo ilustrativo — substitua por avaliação real",
     /* "productPhoto": foto enviada pelo cliente mostrando o produto (deixe "" para não exibir). */
-    items: [
-      { photo: "img/cliente-1.webp", productPhoto: "img/avaliacao-1.webp", name: "Jéssica Martins", stars: 5, text: "Um kit maravilhoso! Amei cada detalhe. Perfeito para organizar minhas anotações e fortalecer meus momentos com Deus. ❤️" },
-      { photo: "img/cliente-2.webp", productPhoto: "img/avaliacao-2.webp", name: "Angélica Silva", stars: 5, text: "Que gracinha! 😍 Amei meu bloquinho, é lindo, delicado e muito caprichado. Já virou meu companheiro de anotações e momentos especiais!" },
-      { photo: "img/cliente-3.webp", productPhoto: "img/avaliacao-3.webp", name: "Maria Eduarda", stars: 5, text: "Tudo muito lindo e delicado. A impressão ficou perfeita e é muito fácil de montar. Amei o resultado" },
-      { photo: "img/cliente-4.webp", productPhoto: "img/avaliacao-4.webp", name: "Mirela Vieira", stars: 5, text: "Simplesmente amei! ❤️ Os materiais são lindos, muito bem feitos e chegaram exatamente como eu esperava. Tudo pensado nos mínimos detalhes. Com certeza vou comprar novamente. Super recomendo!" }
-    ]
+    /* Sem avaliações por enquanto: a seção some sozinha quando a lista está vazia.
+       Quando tiver avaliações reais do produto novo, adicione aqui. */
+    items: []
   },
 
   /* ---------- SEÇÃO 6 — GARANTIA ---------- */
@@ -207,18 +263,21 @@ window.LP_CONFIG = {
   faq: {
     title: "Perguntas frequentes",
     items: [
-      { q: "Como vou receber meu produto?",    a: "Após a confirmação do pagamento, você recebe o acesso no e-mail informado na compra. Confira também a caixa de spam." },
-      { q: "O produto é físico ou digital?",   a: "É 100% digital. Não há envio pelos Correios: todo o conteúdo é liberado online." },
-      { q: "Como faço para acessar os arquivos?", a: "Pelo link recebido no e-mail você acessa e baixa os materiais. Descreva aqui o passo a passo da sua plataforma." },
-      { q: "Posso acessar pelo celular?",      a: "Sim. O conteúdo pode ser acessado pelo celular, tablet ou computador." },
-      { q: "Como funciona a garantia?",        a: "Você tem 30 dias de garantia, contados a partir da data da compra. Se não ficar satisfeito, é só solicitar o reembolso dentro desse prazo pelo suporte informado no e-mail de acesso, e devolvemos o valor pago." }
+      { q: "Como vou receber meu produto?", a: "Assim que o Pix é confirmado, você é levado automaticamente para uma página com o link do Google Drive para baixar os arquivos. Guarde o endereço dessa página para acessar de novo quando quiser." },
+      { q: "O produto é físico ou digital?", a: "É 100% digital. Não há envio pelos Correios: os arquivos são liberados online, na hora." },
+      { q: "Preciso saber mexer no Canva ou entender de design?", a: "Não. Os modelos já vêm prontos. Você só abre, troca o nome e as informações e imprime." },
+      { q: "Preciso pagar pelo Canva?", a: "Os modelos são editáveis no Canva. Você pode abrir com uma conta gratuita do Canva." },
+      { q: "Consigo editar pelo celular?", a: "Sim. É possível editar pelo aplicativo do Canva no celular, no tablet ou no computador." },
+      { q: "Posso imprimir em impressora comum?", a: "Sim. Você pode imprimir em casa ou levar o arquivo a uma gráfica. Para adesivos, use papel adesivo." },
+      { q: "Quais materiais consigo personalizar?", a: "Capas de caderno, adesivos e outros materiais, conforme os modelos incluídos em cada plano." },
+      { q: "Como funciona a garantia?", a: "Você tem 30 dias de garantia, contados a partir da data da compra. Se não ficar satisfeito, é só pedir o reembolso dentro desse prazo e devolvemos o valor pago." }
     ]
   },
 
   /* ---------- Chamada final e rodapé ---------- */
   finalCta: {
     title: "Pronto para começar?",
-    text: "Garanta seu acesso agora e comece hoje mesmo.",
+    text: "Escolha seu plano e comece a personalizar hoje mesmo.",
     buttonText: "ESCOLHER MEU PLANO"
   },
 
