@@ -128,11 +128,21 @@
 
   // 2b. PASSOS, O QUE MUDA, PARA QUEM É
   var st = C.steps, bn = C.benefits, fy = C.forYou;
+  // Ilustrações simples (SVG próprio) de cada passo
+  var stepArt = [
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="38" height="44" rx="5" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><g fill="#94A3B8"><circle cx="14" cy="10" r="2"/><circle cx="22" cy="10" r="2"/><circle cx="30" cy="10" r="2"/><circle cx="38" cy="10" r="2"/></g><rect x="14" y="20" width="26" height="16" rx="3" fill="#86EFAC"/><path d="M14 36l8-8 6 5 5-4 7 7z" fill="#22C55E"/><circle cx="34" cy="25" r="2.5" fill="#FDE047"/><rect x="14" y="41" width="22" height="3" rx="1.5" fill="#CBD5E1"/><rect x="14" y="47" width="16" height="3" rx="1.5" fill="#CBD5E1"/><path d="M40 34c0-2 3-2 3 0v9l3-1c2-1 3 1 2 3l-4 9c-1 2-2 3-4 3h-5c-2 0-3-1-4-3l-4-8c-1-2 1-3 3-2l3 3z" fill="#FDBA74" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gEd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06B6D4"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><rect x="6" y="8" width="42" height="42" rx="12" fill="url(#gEd)"/><rect x="17" y="17" width="20" height="5" rx="2.5" fill="#fff" opacity=".95"/><rect x="17" y="27" width="14" height="4" rx="2" fill="#fff" opacity=".7"/><g transform="rotate(35 46 42)"><rect x="42" y="20" width="9" height="30" rx="2" fill="#FACC15"/><rect x="42" y="20" width="9" height="6" rx="2" fill="#F472B6"/><path d="M42 50h9l-4.5 9z" fill="#FDE68A"/><path d="M45 56h3l-1.5 3z" fill="#334155"/></g><path d="M55 8l1.6 3.6L60 13l-3.4 1.4L55 18l-1.6-3.6L50 13l3.4-1.4z" fill="#FACC15"/></svg>',
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="6" width="32" height="20" rx="3" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><rect x="6" y="22" width="52" height="24" rx="7" fill="#64748B"/><rect x="10" y="26" width="44" height="6" rx="3" fill="#94A3B8"/><rect x="16" y="38" width="32" height="20" rx="3" fill="#fff" stroke="#CBD5E1" stroke-width="2"/><rect x="21" y="44" width="22" height="3" rx="1.5" fill="#CBD5E1"/><rect x="21" y="50" width="14" height="3" rx="1.5" fill="#CBD5E1"/><circle cx="50" cy="30" r="2.5" fill="#4ADE80"/></svg>',
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M30 24h26l-3 30H33z" fill="#F472B6"/><path d="M36 24v-4a7 7 0 0114 0v4" fill="none" stroke="#DB2777" stroke-width="3" stroke-linecap="round"/><rect x="20" y="16" width="24" height="24" rx="3" fill="#FACC15" transform="rotate(-10 32 28)"/><path d="M28 20l4 9M36 19l-2 10" stroke="#B45309" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M4 46c6-2 14-1 20 2l8 2c3 1 2 5-1 5h-8l-5-1c-4 2-10 3-14 1z" fill="#FDBA74" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+  ];
+  var clockSvg = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="#fff" stroke="#EF4444" stroke-width="3.5"/><path d="M20 14v8l5 3" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10l6-5M34 10l-6-5" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><path d="M12 36l-3 3M28 36l3 3" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/></svg>';
+  var cycleSvg = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 15a9 9 0 0115-6l3 3M25 17a9 9 0 01-15 6l-3-3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 5v7h-7M7 27v-7h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $("#passos").innerHTML =
-    '<div class="container">' + head(st.title, "") + '<p class="steps__badge reveal">' + st.badge + "</p>" +
-    '<ol class="steps">' + st.items.map(function (s, i) {
-      return '<li class="step reveal"><span class="step__n">Passo ' + (i + 1) + "</span><h3>" + s.title + "</h3><p>" + s.text + "</p></li>";
-    }).join("") + "</ol></div>";
+    '<div class="container">' + head(st.title, "") +
+    '<p class="steps__badge reveal"><span class="steps__clock">' + clockSvg + "</span><span>" + st.badge + "</span></p>" +
+    '<div class="steps__wrap"><ol class="steps">' + st.items.map(function (s, i) {
+      return '<li class="step step--' + (i + 1) + ' reveal"><span class="step__n">Passo ' + (i + 1) + "</span><h3>" + s.title + "</h3><p>" + s.text + '</p><span class="step__art">' + (stepArt[i] || "") + "</span></li>";
+    }).join("") + '</ol><span class="steps__cycle" aria-hidden="true">' + cycleSvg + "</span></div></div>";
   $("#beneficios").innerHTML =
     '<div class="container"><div class="section__head reveal"><h2>' + bn.title + "</h2></div>" +
     '<ul class="benefits">' + bn.items.map(function (x) { return '<li class="reveal">' + icon("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul></div>";
