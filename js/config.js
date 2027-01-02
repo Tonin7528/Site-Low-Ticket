@@ -288,8 +288,8 @@ window.LP_CONFIG = {
       name: "Plano Completo",
       tagline: "Tudo incluso: adesivos + capas + bônus",
       ribbon: "MAIS VENDIDO",
-      image: "img/produtos.webp",           // imagem do produto acima do preço ("" para ocultar)
-      imageAlt: "Adesivos e capas de caderno personalizados",
+      image: "img/plano-completo.webp",           // imagem do produto acima do preço ("" para ocultar)
+      imageAlt: "Pack completo: adesivos, capas de caderno, catálogos e arquivos editáveis no Canva",
       price: "19,90",                       // << ALTERE (preço maior)
       currency: "R$",
       oldPrice: "97,00",                         // opcional
