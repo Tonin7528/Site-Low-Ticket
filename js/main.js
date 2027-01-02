@@ -138,14 +138,11 @@
   var clockSvg = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="#fff" stroke="#EF4444" stroke-width="3.5"/><path d="M20 14v8l5 3" fill="none" stroke="#334155" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10l6-5M34 10l-6-5" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><path d="M12 36l-3 3M28 36l3 3" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/></svg>';
   var cycleSvg = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 15a9 9 0 0115-6l3 3M25 17a9 9 0 01-15 6l-3-3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 5v7h-7M7 27v-7h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $("#passos").innerHTML =
-    '<div class="container">' + head(st.title, "") +
-    '<p class="steps__badge reveal"><span class="steps__clock">' + clockSvg + "</span><span>" + st.badge + "</span></p>" +
+    '<div class="container">' +
+    '<p class="steps__badge steps__badge--first reveal"><span class="steps__clock">' + clockSvg + "</span><span>" + st.badge + "</span></p>" +
     '<div class="steps__wrap"><ol class="steps">' + st.items.map(function (s, i) {
       return '<li class="step step--' + (i + 1) + ' reveal"><span class="step__n">Passo ' + (i + 1) + "</span><h3>" + s.title + "</h3><p>" + s.text + '</p><span class="step__art">' + (stepArt[i] || "") + "</span></li>";
     }).join("") + '</ol><span class="steps__cycle" aria-hidden="true">' + cycleSvg + "</span></div></div>";
-  $("#beneficios").innerHTML =
-    '<div class="container"><div class="section__head reveal"><h2>' + bn.title + "</h2></div>" +
-    '<ul class="benefits">' + bn.items.map(function (x) { return '<li class="reveal">' + icon("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul></div>";
   $("#paraquem").innerHTML =
     '<div class="container">' + head(fy.title, "") +
     '<ul class="checks reveal">' + fy.items.map(function (x) { return "<li>" + icon("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul>" +
