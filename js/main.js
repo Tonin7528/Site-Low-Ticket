@@ -116,12 +116,13 @@
   // Segundo carrossel (vertical): capas de caderno extras, logo abaixo da lista
   var ex = ct.extra;
   if (ex && ex.images && ex.images.length) {
-    var exList = ex.images.slice();
-    var exRow = exList.map(function (i) { return carouselItem(i, false); }).join("") + exList.map(function (i) { return carouselItem(i, true); }).join("");
+    var eA = ex.images.slice(), e3 = Math.floor(eA.length / 3);
+    var eB = eA.slice(e3).concat(eA.slice(0, e3)).reverse();
+    var eC = eA.slice(2 * e3).concat(eA.slice(0, 2 * e3));
     $("#conteudo").insertAdjacentHTML("beforeend",
       '<div class="container"><p class="extra__text reveal">' + ex.text + "</p></div>" +
-      '<div class="carousel carousel--tall reveal" style="--ratio:' + (ex.ratio || "3 / 4") + '" role="group" aria-roledescription="carrossel" aria-label="Capas de caderno">' +
-        '<div class="marquee" data-dir="1"><div class="marquee__row">' + exRow + "</div></div></div>");
+      '<div class="carousel carousel--tall reveal" style="--ratio:' + (ex.ratio || "4 / 5") + '" role="group" aria-roledescription="carrossel" aria-label="Capas de caderno">' +
+        marquee(eA, 1) + marquee(eB, -1) + marquee(eC, 1) + "</div>");
   }
 
 

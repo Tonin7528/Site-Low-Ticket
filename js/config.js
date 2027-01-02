@@ -115,20 +115,28 @@ window.LP_CONFIG = {
     /* Segundo carrossel (imagens verticais): capas de caderno extras */
     extra: {
       text: "Você também recebe <b>+170 capas de caderno personalizadas</b> para você oferecer junto e aumentar o valor do pedido.",
-      ratio: "3 / 4",   /* proporção das imagens (largura / altura). Troque se as suas forem diferentes */
+      ratio: "4 / 5",   /* proporção das imagens (largura / altura) */
       images: [
-        { src: "img/capa-01.webp", alt: "Exemplo de capa de caderno" },
-        { src: "img/capa-02.webp", alt: "Exemplo de capa de caderno" },
-        { src: "img/capa-03.webp", alt: "Exemplo de capa de caderno" },
-        { src: "img/capa-04.webp", alt: "Exemplo de capa de caderno" },
-        { src: "img/capa-05.webp", alt: "Exemplo de capa de caderno" },
-        { src: "img/capa-06.webp", alt: "Exemplo de capa de caderno" },
-        { src: "img/capa-07.webp", alt: "Exemplo de capa de caderno" },
-        { src: "img/capa-08.webp", alt: "Exemplo de capa de caderno" },
-        { src: "img/capa-09.webp", alt: "Exemplo de capa de caderno" },
-        { src: "img/capa-10.webp", alt: "Exemplo de capa de caderno" },
-        { src: "img/capa-11.webp", alt: "Exemplo de capa de caderno" },
-        { src: "img/capa-12.webp", alt: "Exemplo de capa de caderno" }
+        { src: "img/capa-01.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-02.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-03.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-04.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-05.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-06.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-07.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-08.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-09.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-10.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-11.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-12.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-13.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-14.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-15.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-16.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-17.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-18.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-19.webp", alt: "Exemplo de capa de caderno personalizada" },
+        { src: "img/capa-20.webp", alt: "Exemplo de capa de caderno personalizada" }
       ]
     },
     /* Imagens verticais (proporção sugerida 5:7). Pode ter quantas quiser. */
