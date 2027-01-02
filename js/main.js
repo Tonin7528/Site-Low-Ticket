@@ -187,16 +187,10 @@
   var t = C.testimonials;
   $("#avaliacoes").innerHTML =
     '<div class="container">' + head(t.title, t.subtitle) +
-    '<div class="reviews">' +
-      t.items.map(function (r) {
-        return '<article class="review reveal"><div class="review__top">' +
-          img(r.photo, r.name).replace("<img ", '<img width="52" height="52" ') +
-          '<div><div class="review__name">' + r.name + "</div>" + stars(r.stars) + "</div></div>" +
-          '<p class="review__text">' + r.text + "</p>" +
-          (r.productPhoto ? '<figure class="review__photo">' + img(r.productPhoto, "Foto do produto enviada por " + r.name) + "</figure>" : "") +
-          (t.demo ? '<p class="review__demo">' + t.demoLabel + "</p>" : "") + "</article>";
-      }).join("") +
-    "</div></div>";
+    '<div class="proofs">' + t.items.map(function (r) {
+      return '<figure class="proof reveal"><figcaption><span class="proof__star" aria-hidden="true">★</span><span>' + r.label + "</span></figcaption>" +
+        '<div class="proof__card"><img src="' + r.image + '" alt="' + (r.alt || "") + '" loading="lazy" decoding="async" width="600"></div></figure>';
+    }).join("") + "</div></div>";
 
   // 6. GARANTIA
   var g = C.guarantee;

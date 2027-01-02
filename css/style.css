@@ -404,3 +404,14 @@ html.pix-open, html.pix-open body { overflow: hidden; }
 .benefits .ico { flex: 0 0 auto; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: #16A34A; color: #fff; }
 .truth__closing { background: var(--primary); }
 @media (min-width: 720px) { .steps { grid-template-columns: repeat(4, 1fr); max-width: 980px; } .truth { max-width: 520px; } }
+
+/* ---------- Depoimentos em cards (prints) ---------- */
+.section--gray { background: #EEEEF4; }
+.section--gray .section__head h2 { font-size: 26px; }
+.proofs { display: grid; gap: 22px; max-width: 760px; margin: 0 auto; }
+.proof { margin: 0; }
+.proof figcaption { display: flex; align-items: center; gap: 10px; width: max-content; max-width: 88%; margin-left: 12px; padding: 10px 18px 16px 12px; border-radius: 16px 16px 0 0; background: #7B3FD0; color: #fff; font-weight: 700; font-size: 15px; line-height: 1.2; }
+.proof__star { flex: 0 0 auto; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #FFD84D; color: #B45309; font-size: 20px; }
+.proof__card { position: relative; margin-top: -8px; padding: 16px 16px; border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
+.proof__card img { display: block; width: 100%; height: auto; border-radius: 8px; }
+@media (min-width: 720px) { .proofs { grid-template-columns: 1fr 1fr; max-width: 980px; gap: 26px 30px; } }
