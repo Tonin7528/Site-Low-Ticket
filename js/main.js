@@ -94,21 +94,22 @@
   var ct = C.content;
   // As imagens do carrossel só começam a baixar perto de aparecer na tela (ou logo depois da página carregar),
   // para não competir com o topo do site. O src fica em data-src até lá.
-  function cimg(src, alt) { return '<img data-src="' + src + '" alt="' + (alt || "") + '" width="480" height="672" decoding="async" fetchpriority="low" draggable="false">'; }
+  function cimg(src, alt) { return '<img data-src="' + src + '" alt="' + (alt || "") + '" width="480" height="300" decoding="async" fetchpriority="low" draggable="false">'; }
   function carouselItem(i, hidden) { return '<div class="carousel__item"' + (hidden ? ' aria-hidden="true"' : "") + ">" + cimg(i.src, hidden ? "" : i.alt) + "</div>"; }
-  // Duas faixas que andam sozinhas, sem parar: a de cima vai para a esquerda e a de baixo para a direita.
-  // A de baixo usa as mesmas artes em outra ordem, para não ficarem lado a lado iguais.
-  var imgsA = ct.images.slice(), k = Math.floor(imgsA.length / 2);
-  var imgsB = imgsA.slice(k).concat(imgsA.slice(0, k)).reverse();
+  // Três faixas que andam sozinhas, sem parar, em sentidos alternados (esquerda, direita, esquerda).
+  // Cada faixa usa as mesmas artes em outra ordem, para não ficarem lado a lado iguais.
+  var imgsA = ct.images.slice(), n3 = Math.floor(imgsA.length / 3);
+  var imgsB = imgsA.slice(n3).concat(imgsA.slice(0, n3)).reverse();
+  var imgsC = imgsA.slice(2 * n3).concat(imgsA.slice(0, 2 * n3));
   function marquee(list, dir) {
     return '<div class="marquee" data-dir="' + dir + '" aria-hidden="' + (dir > 0 ? "false" : "true") + '">' +
       '<div class="marquee__row">' + list.map(function (i) { return carouselItem(i, false); }).join("") +
       list.map(function (i) { return carouselItem(i, true); }).join("") + "</div></div>";
   }
   $("#conteudo").innerHTML =
-    '<div class="container"><div class="pack reveal"><h2>' + tr.packTitle + "</h2><p>" + tr.packText + "</p></div>" + head(ct.title, ct.subtitle) + "</div>" +
+    '<div class="container"><div class="pack reveal"><h2>' + tr.packTitle + "</h2><p>" + tr.packText + "</p></div></div>" +
     '<div class="carousel reveal" role="group" aria-roledescription="carrossel" aria-label="' + ct.title + '">' +
-      marquee(imgsA, 1) + marquee(imgsB, -1) +
+      marquee(imgsA, 1) + marquee(imgsB, -1) + marquee(imgsC, 1) +
     "</div>" +
     (ct.checklist && ct.checklist.length ? '<div class="container"><ul class="checks reveal">' + ct.checklist.map(function (x) { return "<li>" + icon("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul></div>" : "");
 

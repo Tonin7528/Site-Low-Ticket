@@ -120,14 +120,15 @@ a { color: inherit; }
 .trust .ico { color: var(--cta); }
 
 /* ---------- Carrossel (duas faixas em movimento contínuo) ---------- */
-.carousel { position: relative; display: grid; gap: 14px; overflow: hidden; padding: 8px 0 18px; }
+.carousel { position: relative; display: grid; gap: 6px; overflow: hidden; padding: 6px 0 14px; }
 .marquee { overflow: hidden; touch-action: pan-y; pointer-events: none; user-select: none; -webkit-user-select: none; }
 .marquee__row { display: flex; width: max-content; will-change: transform; transform: translate3d(0, 0, 0); }
 .carousel__item {
-  flex: 0 0 auto; width: 225px; aspect-ratio: 5 / 7; margin-right: 14px; border-radius: 16px; overflow: hidden;
-  background: #fff; box-shadow: 0 4px 14px rgba(15, 23, 42, .10); border: 1px solid var(--line);
+  flex: 0 0 auto; height: 86px; aspect-ratio: 8 / 5; margin-right: 6px; border-radius: 9px; overflow: hidden;
+  background: #fff; box-shadow: 0 2px 8px rgba(15, 23, 42, .12);
   transform: translateZ(0); contain: layout paint;
 }
+@media (min-width: 720px) { .carousel { gap: 8px; } .carousel__item { height: 118px; margin-right: 8px; } }
 .carousel__item img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
 
 /* ---------- Bônus ---------- */

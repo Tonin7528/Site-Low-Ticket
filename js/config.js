@@ -98,7 +98,7 @@ window.LP_CONFIG = {
     goodNewsTitle: "A boa notícia?",
     goodNewsText: "Você não precisa criar <b>nada do zero!</b>",
     packTitle: "Conheça o Pack de Adesivos Personalizados",
-    packText: "Tudo o que você precisa para personalizar capas de caderno, adesivos e materiais com rapidez, sem desenhar nada."
+    packText: "Modelos prontos em vários temas e estilos. É só trocar o nome e imprimir."
   },
 
   /* ---------- SEÇÃO 2 — O QUE VOCÊ VAI RECEBER ---------- */
