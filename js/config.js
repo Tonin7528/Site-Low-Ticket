@@ -35,7 +35,7 @@ window.LP_CONFIG = {
   /* ---------- Marca (aparece no topo e no rodapé) ---------- */
   brand: {
     name: "Sua Marca",
-    footerText: "© 2026 Sua Marca. Todos os direitos reservados.",
+    footerText: "© 2027 Sua Marca. Todos os direitos reservados.",
     footerLinks: [
       { label: "Termos de uso", href: "#" },
       { label: "Política de privacidade", href: "#" }
@@ -342,7 +342,7 @@ window.LP_CONFIG = {
       { q: "Como vou receber meu produto?", a: "Assim que o Pix é confirmado, você é levado automaticamente para uma página com o link do Google Drive para baixar os arquivos. Guarde o endereço dessa página para acessar de novo quando quiser." },
       { q: "O produto é físico ou digital?", a: "É 100% digital. Não há envio pelos Correios: os arquivos são liberados online, na hora." },
       { q: "Preciso saber mexer no Canva ou entender de design?", a: "Não. Os modelos já vêm prontos. Você só abre, troca o nome e as informações e imprime." },
-      { q: "Preciso pagar pelo Canva?", a: "Os modelos são editáveis no Canva. Você pode abrir com uma conta gratuita do Canva." },
+      { q: "Preciso pagar pelo Canva?", a: "Os modelos são editáveis no Canva. Você precisa de uma conta no Canva, e criar a conta é grátis." },
       { q: "Consigo editar pelo celular?", a: "Sim. É possível editar pelo aplicativo do Canva no celular, no tablet ou no computador." },
       { q: "Posso imprimir em impressora comum?", a: "Sim. Você pode imprimir em casa ou levar o arquivo a uma gráfica. Para adesivos, use papel adesivo." },
       { q: "Quais materiais consigo personalizar?", a: "Capas de caderno, adesivos e outros materiais, conforme os modelos incluídos em cada plano." },
