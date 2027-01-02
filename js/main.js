@@ -79,7 +79,7 @@
       "<h1>" + h.title + "</h1>" +
       (h.subtitle ? '<p class="hero__sub">' + h.subtitle + "</p>" : "") +
       '<ul class="trust hero__trust">' + h.trust.map(function (t) { return "<li>" + icon(t.icon) + t.text + "</li>"; }).join("") + "</ul>" +
-      '<div class="hero__img"><img src="' + h.image + '" alt="' + h.imageAlt + '" width="1000" height="615" fetchpriority="high"></div>' +
+      '<div class="hero__img"><img src="' + h.image + '" alt="' + h.imageAlt + '" width="720" height="443" fetchpriority="high"></div>' +
       '<div class="hero__cta">' +
         '<a class="btn btn--pulse" href="#plano-completo" data-scroll>' + h.buttonText + "</a>" +
       "</div>" +
