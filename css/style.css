@@ -217,7 +217,6 @@ a { color: inherit; }
 .plan__list li.is-bonus { font-weight: 600; }
 .plan__list li.is-off { color: #94A3B8; text-decoration: line-through; text-decoration-color: #CBD5E1; }
 .plan__list li.is-off .ico { background: #F1F5F9; color: #94A3B8; padding: 4px; }
-.extra__text 
 .plan--complete {
   border: 0; box-shadow: 0 16px 38px rgba(76, 29, 149, .4);
   background: linear-gradient(160deg, #2E1065 0%, #4C1D95 45%, #5B21B6 75%, #7C3AED 100%);
