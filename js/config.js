@@ -233,7 +233,7 @@ window.LP_CONFIG = {
     closingTitle: "A gente pensou em tudo.",
     closingText: "E pra facilitar ainda mais suas vendas, você também recebe <b>catálogos editáveis de etiquetas + capas de caderno</b>.",
     closingNote: "Você só envia pra cliente e deixa ela escolher.",
-    image: "img/catalogo.webp",
+    image: "img/catalogo-2.webp",
     imageAlt: "Catálogo de etiquetas com os temas disponíveis"
   },
 

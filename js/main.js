@@ -180,8 +180,8 @@
     $("#temmais").innerHTML = '<div class="container">' +
       '<div class="more__head reveal"><span class="more__kicker">' + mo.kicker + "</span><h2>" + mo.title + "</h2></div>" +
       '<ul class="checks reveal">' + mo.items.map(function (x) { return "<li>" + icon("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul>" +
-      '<div class="more__end reveal"><h3>' + mo.closingTitle + "</h3><p>" + mo.closingText + "</p><p class=\"more__note\">" + mo.closingNote + "</p></div>" +
-      '<img class="more__img reveal" src="' + mo.image + '" alt="' + mo.imageAlt + '" width="1000" height="636" loading="lazy" decoding="async"></div>';
+      '<div class="more__end reveal"><h3>' + mo.closingTitle + "</h3><p>" + mo.closingText + '</p><p class="more__note">' + mo.closingNote + "</p>" +
+      '<img class="more__img" src="' + mo.image + '" alt="' + mo.imageAlt + '" width="1000" height="690" loading="lazy" decoding="async"></div></div>';
   }
 
   // 3. BÔNUS
