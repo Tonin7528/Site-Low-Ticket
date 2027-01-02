@@ -190,6 +190,24 @@ window.LP_CONFIG = {
     ]
   },
 
+  /* ---------- VÍDEOS (como editar) ---------- */
+  videos: [
+    {
+      title: "Fácil e rápido de editar",
+      text: "É só abrir no Canva, trocar nome, turma e matéria e pronto. Veja como funciona:",
+      src: "video/editar-etiqueta.mp4",
+      poster: "img/video-editar-etiqueta.webp",
+      label: "Vídeo mostrando como editar um adesivo no Canva"
+    },
+    {
+      title: "Capas de caderno também são fáceis de editar",
+      text: "",
+      src: "video/editar-capa.mp4",
+      poster: "img/video-editar-capa.webp",
+      label: "Vídeo mostrando como editar uma capa de caderno no Canva"
+    }
+  ],
+
   /* ---------- PARA QUEM É ---------- */
   forYou: {
     title: "Esse pack é para você que:",

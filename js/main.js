@@ -143,6 +143,32 @@
     '<div class="steps__wrap"><ol class="steps">' + st.items.map(function (s, i) {
       return '<li class="step step--' + (i + 1) + ' reveal"><span class="step__n">Passo ' + (i + 1) + "</span><h3>" + s.title + "</h3><p>" + s.text + '</p><span class="step__art">' + (stepArt[i] || "") + "</span></li>";
     }).join("") + '</ol><span class="steps__cycle" aria-hidden="true">' + cycleSvg + "</span></div></div>";
+  // Vídeos de "como editar" (vertical, feitos para celular). Tocam sozinhos, sem som, só enquanto estão na tela.
+  var vids = C.videos || [];
+  if (vids.length) {
+    $("#videos").innerHTML = '<div class="container">' + vids.map(function (v) {
+      return '<div class="vid reveal">' + '<div class="pack"><h2>' + v.title + "</h2>" + (v.text ? "<p>" + v.text + "</p>" : "") + "</div>" +
+        '<div class="vid__frame"><video muted loop playsinline preload="none" poster="' + v.poster + '" data-src="' + v.src + '" aria-label="' + v.label + '" width="480" height="974"></video>' +
+        '<button type="button" class="vid__btn" aria-label="Tocar ou pausar o vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div></div>';
+    }).join("") + "</div>";
+    [].forEach.call(document.querySelectorAll("#videos video"), function (vd) {
+      var btn = vd.nextElementSibling, frame = vd.parentNode, userPaused = false;
+      function load() { if (!vd.getAttribute("src")) { vd.src = vd.getAttribute("data-src"); } }
+      function play() { load(); var p = vd.play(); if (p && p.catch) p.catch(function () {}); }
+      vd.addEventListener("play", function () { frame.classList.add("is-playing"); });
+      vd.addEventListener("pause", function () { frame.classList.remove("is-playing"); });
+      frame.addEventListener("click", function () {
+        if (vd.paused) { userPaused = false; play(); } else { userPaused = true; vd.pause(); }
+      });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) {
+          en.forEach(function (x) {
+            if (x.isIntersecting) { if (!userPaused) play(); } else if (!vd.paused) { vd.pause(); }
+          });
+        }, { threshold: 0.5 }).observe(vd);
+      }
+    });
+  }
   $("#paraquem").innerHTML =
     '<div class="container">' + head(fy.title, "") +
     '<ul class="checks reveal">' + fy.items.map(function (x) { return "<li>" + icon("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul>" +
