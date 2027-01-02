@@ -220,6 +220,23 @@ window.LP_CONFIG = {
     closing: "Comece agora, sem criar uma única arte do zero."
   },
 
+  /* ---------- E TEM MAIS ---------- */
+  more: {
+    kicker: "E tem mais...",
+    title: "Você recebe tudo pra começar com mais segurança",
+    items: [
+      "Tutoriais rápidos de edição + impressão",
+      "Tutorial de aplicação das capas",
+      "Suporte exclusivo de aluno para tirar dúvidas",
+      "Acesso vitalício ao pack"
+    ],
+    closingTitle: "A gente pensou em tudo.",
+    closingText: "E pra facilitar ainda mais suas vendas, você também recebe <b>catálogos editáveis de etiquetas + capas de caderno</b>.",
+    closingNote: "Você só envia pra cliente e deixa ela escolher.",
+    image: "img/catalogo.webp",
+    imageAlt: "Catálogo de etiquetas com os temas disponíveis"
+  },
+
   /* ---------- SEÇÃO 3 — BÔNUS ---------- */
   bonuses: {
     title: "Bônus exclusivos",
