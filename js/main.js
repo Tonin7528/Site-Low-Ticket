@@ -85,12 +85,8 @@
       "</div>" +
     "</div>";
 
-  // 1b. FALA A VERDADE + A BOA NOTÍCIA
+  // 1b. A BOA NOTÍCIA
   var tr = C.truth;
-  $("#verdade").innerHTML =
-    '<div class="container">' + head(tr.title, tr.intro) +
-    '<ul class="truth">' + tr.items.map(function (t) { return '<li class="reveal"><span class="truth__x" aria-hidden="true">✕</span><span>“' + t + '”</span></li>'; }).join("") + "</ul>" +
-    '<p class="truth__closing reveal">' + tr.closing + "</p></div>";
   $("#boanoticia").innerHTML =
     '<div class="container reveal"><h2>' + tr.goodNewsTitle + "</h2><p>" + tr.goodNewsText + "</p></div>";
 

@@ -244,7 +244,6 @@ window.LP_CONFIG = {
     /* Cada card: "label" = texto da faixa roxa, "image" = print da conversa (destaque amarelo feito na própria imagem).
        Use só prints reais e autorizados. Lista vazia = a seção some sozinha. */
     items: [
-      { label: "Primeiros pedidos pelo grupo da escola", image: "img/dep-1.webp", alt: "Comentário de cliente contando que começou a vender no grupo da escola e do condomínio" },
       { label: "Recuperou o investimento rápido", image: "img/dep-2.webp", alt: "Mensagem de cliente contando que já fez a primeira venda no dia seguinte à compra" },
       { label: "Começou mesmo sem saber design", image: "img/dep-3.webp", alt: "Comentário de cliente dizendo que não é designer e que o material é simples de usar" },
       { label: "Aumentou o pedido: etiquetas + capas", image: "img/dep-4.webp", alt: "Mensagem de cliente contando que aumentou o faturamento com as capas de caderno" }
