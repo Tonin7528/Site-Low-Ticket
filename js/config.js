@@ -74,8 +74,8 @@ window.LP_CONFIG = {
   hero: {
     title: "Adesivos personalizados para <mark>capa de caderno</mark> e muito mais, com o nome que você quiser",
     subtitle: "",   // vazio = sem subtítulo abaixo do título
-    image: "img/produtos.webp",
-    imageAlt: "Todos os materiais que você vai receber",
+    image: "img/hero-adesivos.webp",
+    imageAlt: "Exemplos de adesivos e capas de caderno personalizados",
     buttonText: "QUERO MEUS ADESIVOS",
     trust: [
       { icon: "check",  text: "Editável no Canva" },
