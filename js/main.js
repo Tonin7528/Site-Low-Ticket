@@ -184,6 +184,13 @@
       '<img class="more__img" src="' + mo.image + '" alt="' + mo.imageAlt + '" width="1000" height="690" loading="lazy" decoding="async"></div></div>';
   }
 
+  // Arte para embalagem
+  var pk = C.packaging;
+  if (pk) {
+    $("#embalagem").innerHTML = '<div class="container"><div class="pkg reveal"><h2>' + pk.title + "<span>" + pk.titleAccent + "</span></h2><p>" + pk.text + "</p>" +
+      '<div class="pkg__img"><img src="' + pk.image + '" alt="' + pk.imageAlt + '" width="244" height="347" loading="lazy" decoding="async"></div></div></div>';
+  }
+
   // 3. BÔNUS
   var b = C.bonuses;
   $("#bonus").innerHTML =

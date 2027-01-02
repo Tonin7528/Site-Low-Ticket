@@ -149,6 +149,14 @@ a { color: inherit; }
 .more__img { display: block; width: 100%; max-width: 480px; height: auto; margin: 18px auto 0; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .35)); }
 @media (min-width: 720px) { .more__end h3 { font-size: 34px; } }
 
+/* ---------- Arte para embalagem ---------- */
+.pkg { max-width: 460px; margin: 0 auto; text-align: center; }
+.pkg h2 { font-size: 23.5px; white-space: normal; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; color: #2B2F3A; }
+.pkg h2 span { display: block; color: #EC1C8C; }
+.pkg p { margin: 14px auto 0; max-width: 420px; font-size: 17px; line-height: 1.5; color: #3D4350; }
+.pkg__img { width: min(100%, 290px); margin: 22px auto 0; padding: 6px; border-radius: 14px; background: #fff; box-shadow: 0 6px 22px rgba(16, 24, 40, .18); }
+.pkg__img img { display: block; width: 100%; height: auto; border-radius: 9px; }
+
 /* ---------- Vídeos (vertical, celular) ---------- */
 .vid + .vid { margin-top: 44px; }
 .vid .pack { margin-bottom: 20px; }

@@ -237,6 +237,15 @@ window.LP_CONFIG = {
     imageAlt: "Catálogo de etiquetas com os temas disponíveis"
   },
 
+  /* ---------- EMBALAGEM ---------- */
+  packaging: {
+    title: "Arte para embalagem",
+    titleAccent: "personalizada + tag de entrega",
+    text: "Surpreenda seus clientes! Receba modelos editáveis de cartão e tag para tornar suas entregas ainda mais especiais e profissionais.",
+    image: "img/embalagem.webp",
+    imageAlt: "Exemplo de embalagem com cartão personalizado e etiquetas"
+  },
+
   /* ---------- SEÇÃO 3 — BÔNUS ---------- */
   bonuses: {
     title: "Bônus exclusivos",
