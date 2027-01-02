@@ -114,7 +114,7 @@ window.LP_CONFIG = {
     ],
     /* Segundo carrossel (imagens verticais): capas de caderno extras */
     extra: {
-      text: "Você também recebe <b>+170 capas de caderno personalizadas</b> para você oferecer junto e aumentar o valor do pedido.",
+      text: "Você também recebe +170 capas de caderno personalizadas para você oferecer junto e aumentar o valor do pedido.",
       ratio: "4 / 5",   /* proporção das imagens (largura / altura) */
       images: [
         { src: "img/capa-01.webp", alt: "Exemplo de capa de caderno personalizada" },

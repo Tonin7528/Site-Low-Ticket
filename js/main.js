@@ -120,7 +120,7 @@
     var eB = eA.slice(e3).concat(eA.slice(0, e3)).reverse();
     var eC = eA.slice(2 * e3).concat(eA.slice(0, 2 * e3));
     $("#conteudo").insertAdjacentHTML("beforeend",
-      '<div class="container"><p class="extra__text reveal">' + ex.text + "</p></div>" +
+      '<div class="container"><h2 class="extra__text reveal">' + ex.text + "</h2></div>" +
       '<div class="carousel carousel--tall reveal" style="--ratio:' + (ex.ratio || "4 / 5") + '" role="group" aria-roledescription="carrossel" aria-label="Capas de caderno">' +
         marquee(eA, 1) + marquee(eB, -1) + marquee(eC, 1) + "</div>");
   }
