@@ -270,8 +270,8 @@ window.LP_CONFIG = {
     basic: {
       name: "Plano Básico",
       tagline: "Só o pack de adesivos",
-      image: "img/plano-basico.webp",        // imagem do produto acima do preço ("" para ocultar)
-      imageAlt: "Exemplos do pack",
+      image: "img/plano-basico-2.webp",        // imagem do produto acima do preço ("" para ocultar)
+      imageAlt: "Exemplos de materiais do pack",
       price: "9,90",                        // << ALTERE (preço menor)
       currency: "R$",
       oldPrice: "67,90",                         // opcional: preço "de" riscado (ex.: "97,00")
