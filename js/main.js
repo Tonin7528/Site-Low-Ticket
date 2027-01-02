@@ -113,6 +113,17 @@
     "</div>" +
     (ct.checklist && ct.checklist.length ? '<div class="container"><ul class="checks reveal">' + ct.checklist.map(function (x) { return "<li>" + icon("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul></div>" : "");
 
+  // Segundo carrossel (vertical): capas de caderno extras, logo abaixo da lista
+  var ex = ct.extra;
+  if (ex && ex.images && ex.images.length) {
+    var exList = ex.images.slice();
+    var exRow = exList.map(function (i) { return carouselItem(i, false); }).join("") + exList.map(function (i) { return carouselItem(i, true); }).join("");
+    $("#conteudo").insertAdjacentHTML("beforeend",
+      '<div class="container"><p class="extra__text reveal">' + ex.text + "</p></div>" +
+      '<div class="carousel carousel--tall reveal" style="--ratio:' + (ex.ratio || "3 / 4") + '" role="group" aria-roledescription="carrossel" aria-label="Capas de caderno">' +
+        '<div class="marquee" data-dir="1"><div class="marquee__row">' + exRow + "</div></div></div>");
+  }
+
 
   // 2b. PASSOS, O QUE MUDA, PARA QUEM É
   var st = C.steps, bn = C.benefits, fy = C.forYou;
@@ -300,7 +311,7 @@
 
   // Carrossel: duas faixas em movimento contínuo (uma para cada lado). Não param ao tocar, clicar ou rolar a página.
   (function loadCarouselImages() {
-    var box = document.querySelector("#conteudo .carousel"), done = false;
+    var box = document.querySelector("#conteudo"), done = false;
     if (!box) return;
     function go() {
       if (done) return; done = true;
