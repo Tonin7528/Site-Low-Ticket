@@ -72,7 +72,7 @@ window.LP_CONFIG = {
 
   /* ---------- SEÇÃO 1 — HERO ---------- */
   hero: {
-    title: "+de 1000 artes de Adesivos e Etiquetas personalizados para <mark>capa de caderno</mark> e muito mais, com o nome que você quiser",
+    title: "<mark>+de 1000 artes de Adesivos e Etiquetas personalizados</mark> para capa de caderno, com o nome que você quiser",
     subtitle: "",   // vazio = sem subtítulo abaixo do título
     image: "img/hero-adesivos.webp",
     imageAlt: "Exemplos de adesivos e capas de caderno personalizados",
