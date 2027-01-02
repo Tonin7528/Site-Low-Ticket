@@ -211,6 +211,11 @@ a { color: inherit; }
 .plan__list .ico { width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--bg-soft); color: var(--primary); margin-top: 1px; }
 .plan__list li.is-bonus .ico { background: var(--cta); color: #fff; }
 .plan__list li.is-bonus { font-weight: 600; }
+.plan__list li.is-off { color: #94A3B8; text-decoration: line-through; text-decoration-color: #CBD5E1; }
+.plan__list li.is-off .ico { background: #F1F5F9; color: #94A3B8; padding: 4px; }
+.only-complete { display: table; margin: 0 auto 10px; padding: 4px 14px; border-radius: 999px; background: #DCFCE7; color: #15803D; font-size: 13px; font-weight: 800; letter-spacing: .01em; }
+.only-complete--inline { display: inline-block; margin: 0 0 10px 6px; }
+.extra__text .only-complete { margin-bottom: 12px; }
 
 .plan--complete {
   border: 2px solid var(--primary); box-shadow: var(--shadow-lg);

@@ -269,7 +269,7 @@ window.LP_CONFIG = {
     subtitle: "Pagamento único. Acesso imediato após a confirmação.",
     basic: {
       name: "Plano Básico",
-      tagline: "Adesivos personalizados",
+      tagline: "Só o pack de adesivos",
       image: "img/plano-basico.webp",        // imagem do produto acima do preço ("" para ocultar)
       imageAlt: "Exemplos do pack",
       price: "9,90",                        // << ALTERE (preço menor)
@@ -279,16 +279,23 @@ window.LP_CONFIG = {
       checkoutUrl: "https://pay.cakto.com.br/s24vmdn",                     // link do checkout do Plano Básico
       buttonText: "QUERO O PLANO BÁSICO",
       features: [
-        "Adesivos personalizados editáveis no Canva",
+        "Pack de adesivos personalizados",
+        "Editável no Canva",
         "Arquivos prontos para imprimir",
         "Vários temas e tamanhos",
         "Acesso imediato após o pagamento",
         "Garantia de 30 dias"
+      ],
+      /* itens que NÃO vêm neste plano (aparecem riscados, para mostrar o que o Completo tem a mais) */
+      notIncluded: [
+        "+170 capas de caderno personalizadas",
+        "Catálogos editáveis + arte para embalagem e tag",
+        "Tutoriais e suporte exclusivo de aluno"
       ]
     },
     complete: {
       name: "Plano Completo",
-      tagline: "Adesivos + capas de caderno",
+      tagline: "Tudo incluso: adesivos + capas + bônus",
       ribbon: "MAIS VENDIDO",
       image: "img/produtos.webp",           // imagem do produto acima do preço ("" para ocultar)
       imageAlt: "Adesivos e capas de caderno personalizados",
@@ -298,14 +305,17 @@ window.LP_CONFIG = {
       priceNote: "pagamento único",
       checkoutUrl: "https://pay.cakto.com.br/379jd96_1461715",                     // link do checkout do Plano Completo
       buttonText: "QUERO O PLANO COMPLETO",
-      materialsCount: "2 materiais",         // destaque da quantidade recebida
+      materialsCount: "Tudo incluso",         // destaque da quantidade recebida
+      materialsNote: "pack + capas + catálogos + suporte",
       bonusesValue: "",                     // valor percebido dos bônus (ex.: "R$ 135,00"). "" oculta.
       features: [
-        "Adesivos personalizados editáveis no Canva",
-        "Capas de caderno personalizadas",
-        "Arquivos prontos para imprimir",
-        "Vários temas e tamanhos",
-        "Acesso imediato após o pagamento",
+        "Tudo do Plano Básico",
+        "+170 capas de caderno personalizadas",
+        "Bônus: catálogos editáveis de etiquetas + capas",
+        "Bônus: arte para embalagem + tag de entrega",
+        "Bônus: tutoriais de edição, impressão e aplicação das capas",
+        "Bônus: suporte exclusivo de aluno",
+        "Acesso vitalício ao pack",
         "Garantia de 30 dias"
       ]
     }
