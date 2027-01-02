@@ -120,7 +120,7 @@
     var eB = eA.slice(e3).concat(eA.slice(0, e3)).reverse();
     var eC = eA.slice(2 * e3).concat(eA.slice(0, 2 * e3));
     $("#conteudo").insertAdjacentHTML("beforeend",
-      '<div class="container"><h2 class="extra__text reveal"><span class="only-complete">Só no Plano Completo</span>' + ex.text + "</h2></div>" +
+      '<div class="container"><h2 class="extra__text reveal">' + ex.text + "</h2></div>" +
       '<div class="carousel carousel--tall reveal" style="--ratio:' + (ex.ratio || "4 / 5") + '" role="group" aria-roledescription="carrossel" aria-label="Capas de caderno">' +
         marquee(eA, 1) + marquee(eB, -1) + marquee(eC, 1) + "</div>");
   }
@@ -154,7 +154,12 @@
     [].forEach.call(document.querySelectorAll("#videos video"), function (vd) {
       var btn = vd.nextElementSibling, frame = vd.parentNode, userPaused = false;
       function load() { if (!vd.getAttribute("src")) { vd.src = vd.getAttribute("data-src"); } }
-      function play() { load(); var p = vd.play(); if (p && p.catch) p.catch(function () {}); }
+      vd.muted = true; vd.defaultMuted = true; vd.setAttribute("muted", ""); vd.setAttribute("playsinline", ""); vd.setAttribute("webkit-playsinline", "");
+      function play() { load(); vd.muted = true; var p = vd.play(); if (p && p.catch) p.catch(function () { vd.addEventListener("canplay", function once() { vd.removeEventListener("canplay", once); if (inView && !userPaused) play(); }); }); }
+      var inView = false;
+      // Se o navegador bloquear o play automatico, tenta de novo no primeiro toque ou rolagem.
+      function kick() { if (inView && !userPaused && vd.paused) play(); }
+      ["touchstart", "scroll", "click"].forEach(function (ev) { window.addEventListener(ev, kick, { passive: true }); });
       vd.addEventListener("play", function () { frame.classList.add("is-playing"); });
       vd.addEventListener("pause", function () { frame.classList.remove("is-playing"); });
       frame.addEventListener("click", function () {
@@ -163,9 +168,9 @@
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (en) {
           en.forEach(function (x) {
-            if (x.isIntersecting) { if (!userPaused) play(); } else if (!vd.paused) { vd.pause(); }
+            inView = x.isIntersecting; if (inView) { if (!userPaused) play(); } else if (!vd.paused) { vd.pause(); }
           });
-        }, { threshold: 0.5 }).observe(vd);
+        }, { threshold: 0.35 }).observe(vd);
       }
     });
   }
@@ -178,7 +183,7 @@
   var mo = C.more;
   if (mo) {
     $("#temmais").innerHTML = '<div class="container">' +
-      '<div class="more__head reveal"><span class="more__kicker">' + mo.kicker + '</span><span class="only-complete only-complete--inline">Só no Plano Completo</span><h2>' + mo.title + "</h2></div>" +
+      '<div class="more__head reveal"><span class="more__kicker">' + mo.kicker + '</span><h2>' + mo.title + "</h2></div>" +
       '<ul class="checks reveal">' + mo.items.map(function (x) { return "<li>" + icon("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul>" +
       '<div class="more__end reveal"><h3>' + mo.closingTitle + "</h3><p>" + mo.closingText + '</p><p class="more__note">' + mo.closingNote + "</p>" +
       '<img class="more__img" src="' + mo.image + '" alt="' + mo.imageAlt + '" width="1000" height="690" loading="lazy" decoding="async"></div></div>';
@@ -187,7 +192,7 @@
   // Arte para embalagem
   var pk = C.packaging;
   if (pk) {
-    $("#embalagem").innerHTML = '<div class="container"><div class="pkg reveal"><span class="only-complete">Só no Plano Completo</span><h2>' + pk.title + "<span>" + pk.titleAccent + "</span></h2><p>" + pk.text + "</p>" +
+    $("#embalagem").innerHTML = '<div class="container"><div class="pkg reveal"><h2>' + pk.title + "<span>" + pk.titleAccent + "</span></h2><p>" + pk.text + "</p>" +
       '<div class="pkg__img"><img src="' + pk.image + '" alt="' + pk.imageAlt + '" width="244" height="347" loading="lazy" decoding="async"></div></div></div>';
   }
 
