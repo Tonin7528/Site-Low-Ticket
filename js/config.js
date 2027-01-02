@@ -281,16 +281,7 @@ window.LP_CONFIG = {
       features: [
         "Pack de adesivos personalizados",
         "Editável no Canva",
-        "Arquivos prontos para imprimir",
-        "Vários temas e tamanhos",
-        "Acesso imediato após o pagamento",
-        "Garantia de 30 dias"
-      ],
-      /* itens que NÃO vêm neste plano (aparecem riscados, para mostrar o que o Completo tem a mais) */
-      notIncluded: [
-        "+170 capas de caderno personalizadas",
-        "Catálogos editáveis + arte para embalagem e tag",
-        "Tutoriais e suporte exclusivo de aluno"
+        "Arquivos prontos para imprimir"
       ]
     },
     complete: {
@@ -310,12 +301,14 @@ window.LP_CONFIG = {
       bonusesValue: "",                     // valor percebido dos bônus (ex.: "R$ 135,00"). "" oculta.
       features: [
         "Tudo do Plano Básico",
+        "Vários temas e tamanhos",
         "+170 capas de caderno personalizadas",
         "Bônus: catálogos editáveis de etiquetas + capas",
         "Bônus: arte para embalagem + tag de entrega",
         "Bônus: tutoriais de edição, impressão e aplicação das capas",
         "Bônus: suporte exclusivo de aluno",
         "Acesso vitalício ao pack",
+        "Acesso imediato após o pagamento",
         "Garantia de 30 dias"
       ]
     }
